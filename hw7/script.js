@@ -14,7 +14,7 @@ const translations = {
     language: { title: 'Care in your language', text: 'Consultations and medical reports are available in Kyrgyz, Russian, English, Chinese, German and French.' },
     team: { eyebrow: '03 / The people behind the care', title: 'Meet the <span>MercyMed team.</span>', intro: 'Experienced specialists and a shared belief that good medicine starts with listening.' },
     org: { eyebrow: '04 / For organisations', title: 'Healthier teams make <span>stronger communities.</span>', intro: 'MercyMed works with schools, companies, embassies and medical education partners.', staff: 'Staff check-ups', staffText: 'Yearly medical check-ups designed for your organisation.', students: 'Student deals', studentsText: 'Special deals for students and partner communities.', training: 'Training & education', trainingText: 'Training for doctors and medical students.' },
-    appointment: { eyebrow: '05 / Your next step', title: 'Let’s find the <span>right care.</span>', intro: 'Enter your details and continue to WhatsApp with a prepared appointment request.' },
+    appointment: { eyebrow: '05 / Your next step', title: 'Let’s find the <span>right care.</span>', intro: 'Fill in your details. WhatsApp will open with your request.' },
     contact: { eyebrow: '06 / Contact', title: 'We’re here to <span>help.</span>', clinic: 'MercyMed medical centre', location: 'Tunguch microdistrict, near Ayu Grand<br /><small>Approximate location</small>' }
   },
   RU: {
@@ -29,7 +29,7 @@ const translations = {
     language: { title: 'Забота на вашем языке', text: 'Консультации и медицинские заключения доступны на кыргызском, русском, английском, китайском, немецком и французском языках.' },
     team: { eyebrow: '03 / Люди, которые заботятся о вас', title: 'Познакомьтесь с <span>командой MercyMed.</span>', intro: 'Опытные специалисты и общее убеждение: хорошая медицина начинается с умения слушать.' },
     org: { eyebrow: '04 / Для организаций', title: 'Здоровые команды создают <span>сильные сообщества.</span>', intro: 'MercyMed сотрудничает со школами, компаниями, посольствами и образовательными медицинскими партнёрами.', staff: 'Осмотры сотрудников', staffText: 'Ежегодные медицинские осмотры для вашей организации.', students: 'Предложения для студентов', studentsText: 'Специальные условия для студентов и партнёрских сообществ.', training: 'Обучение и образование', trainingText: 'Обучение врачей и студентов-медиков.' },
-    appointment: { eyebrow: '05 / Следующий шаг', title: 'Найдём <span>подходящую помощь.</span>', intro: 'Введите данные и перейдите в WhatsApp с подготовленным запросом на приём.' },
+    appointment: { eyebrow: '05 / Следующий шаг', title: 'Найдём <span>подходящую помощь.</span>', intro: 'Заполните данные. В WhatsApp откроется ваше сообщение.' },
     contact: { eyebrow: '06 / Контакты', title: 'Мы готовы <span>помочь.</span>', clinic: 'Медицинский центр MercyMed', location: 'Микрорайон Тунгуч, рядом с Ayu Grand<br /><small>Примерное расположение</small>' }
   },
   KG: {
@@ -44,7 +44,7 @@ const translations = {
     language: { title: 'Сиздин тилиңиздеги кам көрүү', text: 'Кеңештер жана медициналык корутундулар кыргыз, орус, англис, кытай, немис жана француз тилдеринде берилет.' },
     team: { eyebrow: '03 / Кам көргөн адамдар', title: 'MercyMed <span>командасы менен таанышыңыз.</span>', intro: 'Тажрыйбалуу адистер жана жакшы медицина угуу жөндөмүнөн башталат деген жалпы ишеним.' },
     org: { eyebrow: '04 / Уюмдар үчүн', title: 'Дени сак командалар <span>күчтүү коомдорду түзөт.</span>', intro: 'MercyMed мектептер, компаниялар, элчиликтер жана медициналык билим берүү өнөктөштөрү менен иштейт.', staff: 'Кызматкерлерди текшерүү', staffText: 'Уюмуңуз үчүн жылдык медициналык текшерүүлөр.', students: 'Студенттер үчүн сунуштар', studentsText: 'Студенттерге жана өнөктөш жамааттарга атайын шарттар.', training: 'Окутуу жана билим берүү', trainingText: 'Дарыгерлерди жана медицина студенттерин окутуу.' },
-    appointment: { eyebrow: '05 / Кийинки кадам', title: '<span>Туура жардамды</span> табалы.', intro: 'Маалыматыңызды киргизип, даярдалган кабыл алуу суроосу менен WhatsAppка өтүңүз.' },
+    appointment: { eyebrow: '05 / Кийинки кадам', title: '<span>Туура жардамды</span> табалы.', intro: 'Маалыматыңызды жазыңыз. WhatsAppта билдирүүңүз ачылат.' },
     contact: { eyebrow: '06 / Байланыш', title: 'Биз <span>жардам берүүгө даярбыз.</span>', clinic: 'MercyMed медициналык борбору', location: 'Тунгуч кичи району, Ayu Grand жанында<br /><small>Болжолдуу жайгашкан жер</small>' }
   }
 };
@@ -53,7 +53,7 @@ const additions = {
   EN: {
     actions: { menu: 'Menu', book: 'Book' },
     hero: { draft: '', trust: 'For local families, expats and travellers' },
-    appointment: { intro: 'Enter your details and continue to WhatsApp with a prepared appointment request.' },
+    appointment: { intro: 'Fill in your details. WhatsApp will open with your request.' },
     services: { dailyText: 'Adult and pediatric consultations in one centre.', specialists: 'Choose a specialist to preselect them in your appointment request:', preventiveSpecialists: 'For growth and development checks, start with a pediatric consultation; for adult check-ups, choose family medicine or internal medicine. The team will advise which tests are right for you.', ultrasoundBy: 'Ultrasound:', birthPreparationBy: 'birth preparation:', physicalTherapyBy: 'physical therapy:', additionalRouting: 'Additional services are not booked directly. First request a doctor consultation; the doctor will advise you and help arrange the appropriate service.' },
     about: { mobile: 'Mobile clinics · the heart of MercyMed', years: 'Years of mobile outreach', yearsText: 'Charitable clinics have brought medical support to communities across different regions.', opened: 'Bishkek clinic opened', openedText: 'An outpatient centre for families, local residents and international visitors.' },
     team: { note: 'MercyMed team profiles.', m1Role: 'Director / Doula', m1Bio: 'Supporting families from preparation to care.', m2Role: 'Chief Doctor / Pediatrics', m2Bio: 'Care for children and their families.', m3Role: 'Pediatrics / Family Medicine', m3Bio: 'Whole-family care across every stage.', m4Role: 'Internal Medicine / Pulmonology', m4Bio: 'Thoughtful care for lasting health.', m5Role: 'Pediatric / Intensivist', m5Bio: 'Calm, attentive pediatric expertise.', m6Role: 'Pediatrics', m6Bio: 'Helping young patients feel at ease.', m7Role: 'Pediatrics / Oncology', m7Bio: 'International experience, close to home.', m8Role: 'Physical Therapist', m8Bio: 'Supporting movement and recovery.', m9Role: 'Gynecology', m9Bio: "Respectful care for women's health.", m10Role: 'Ultrasound', m10Bio: 'Clear imaging for confident next steps.' },
@@ -66,7 +66,7 @@ const additions = {
     meta: { title: 'MercyMed | Доказательная медицина для всей семьи' },
     actions: { menu: 'Меню', book: 'Записаться' },
     hero: { draft: '', trust: 'Для местных семей, экспатов и путешественников' },
-    appointment: { intro: 'Введите данные и перейдите в WhatsApp с подготовленным запросом на приём.' },
+    appointment: { intro: 'Заполните данные. В WhatsApp откроется ваше сообщение.' },
     services: { dailyText: 'Консультации для взрослых и детей в одном центре.', specialists: 'Выберите специалиста — его имя появится в запросе на приём:', preventiveSpecialists: 'Для оценки роста и развития начните с консультации педиатра. Для взрослых выберите семейную медицину или терапию. Команда подскажет, какие обследования подойдут.', ultrasoundBy: 'УЗИ:', birthPreparationBy: 'подготовка к родам:', physicalTherapyBy: 'физиотерапия:', additionalRouting: 'Дополнительные услуги нельзя забронировать напрямую. Сначала запросите консультацию врача — он подскажет, какая услуга подойдёт, и поможет её организовать.' },
     about: { mobile: 'Мобильные клиники · сердце MercyMed', years: 'Лет мобильной помощи', yearsText: 'Благотворительные клиники помогают людям в разных регионах.', opened: 'Клиника в Бишкеке открылась', openedText: 'Амбулаторный центр для семей, жителей города и иностранных гостей.' },
     team: { note: 'Профили команды MercyMed.', m1Role: 'Директор / доула', m1Bio: 'Поддержка семей от подготовки до лечения.', m2Role: 'Главный врач / педиатрия', m2Bio: 'Помощь детям и их семьям.', m3Role: 'Педиатрия / семейная медицина', m3Bio: 'Помощь всей семье на каждом этапе.', m4Role: 'Терапия / пульмонология', m4Bio: 'Внимательная забота о здоровье.', m5Role: 'Педиатр / реаниматолог', m5Bio: 'Спокойная и внимательная помощь детям.', m6Role: 'Педиатрия', m6Bio: 'Помогаем маленьким пациентам чувствовать себя спокойно.', m7Role: 'Педиатрия / онкология', m7Bio: 'Международный опыт рядом с вами.', m8Role: 'Физиотерапевт', m8Bio: 'Поддержка движения и восстановления.', m9Role: 'Гинекология', m9Bio: 'Бережная забота о женском здоровье.', m10Role: 'УЗИ', m10Bio: 'Понятная диагностика для уверенных следующих шагов.' },
@@ -79,7 +79,7 @@ const additions = {
     meta: { title: 'MercyMed | Бүт үй-бүлө үчүн далилдүү медицина' },
     actions: { menu: 'Меню', book: 'Жазылуу' },
     hero: { draft: '', trust: 'Жергиликтүү үй-бүлөлөр, экспаттар жана саякатчылар үчүн' },
-    appointment: { intro: 'Маалыматыңызды киргизип, даярдалган кабыл алуу суроосу менен WhatsAppка өтүңүз.' },
+    appointment: { intro: 'Маалыматыңызды жазыңыз. WhatsAppта билдирүүңүз ачылат.' },
     services: { dailyText: 'Чоңдорго жана балдарга бир борбордо кеңеш берилет.', specialists: 'Адисти тандасаңыз, анын аты кабыл алуу сурооңузга кошулат:', preventiveSpecialists: 'Өсүү жана өнүгүүнү текшерүү үчүн педиатрга кайрылыңыз; чоңдор үй-бүлөлүк медицина же ички оорулар дарыгерин тандай алышат. Команда ылайыктуу текшерүүлөрдү сунуштайт.', ultrasoundBy: 'УЗИ:', birthPreparationBy: 'төрөткө даярдык:', physicalTherapyBy: 'физиотерапия:', additionalRouting: 'Кошумча кызматтарды түздөн-түз жаздырууга болбойт. Адегенде дарыгердин кеңешине суроо жөнөтүңүз; дарыгер ылайыктуу кызматты сунуштап, аны уюштурууга жардам берет.' },
     about: { mobile: 'Мобилдик клиникалар · MercyMedдин жүрөгү', years: 'Мобилдик жардамдын жылдары', yearsText: 'Кайрымдуулук клиникалары ар кайсы аймактардагы адамдарга жардам берди.', opened: 'Бишкек клиникасы ачылды', openedText: 'Үй-бүлөлөр, жергиликтүү тургундар жана чет элдик коноктор үчүн амбулатордук борбор.' },
     team: { note: 'MercyMed командасынын профилдери.', m1Role: 'Директор / дула', m1Bio: 'Үй-бүлөлөргө даярдыктан кам көрүүгө чейин колдоо.', m2Role: 'Башкы дарыгер / педиатрия', m2Bio: 'Балдарга жана алардын үй-бүлөлөрүнө жардам.', m3Role: 'Педиатрия / үй-бүлөлүк медицина', m3Bio: 'Ар бир этапта бүт үй-бүлөгө жардам.', m4Role: 'Ички оорулар / пульмонология', m4Bio: 'Ден соолукка көңүл бурулган кам көрүү.', m5Role: 'Педиатр / реаниматолог', m5Bio: 'Балдарга тынч жана кылдат жардам.', m6Role: 'Педиатрия', m6Bio: 'Кичинекей бейтаптарга өзүн эркин сезүүгө жардам беребиз.', m7Role: 'Педиатрия / онкология', m7Bio: 'Эл аралык тажрыйба сизге жакын.', m8Role: 'Физиотерапевт', m8Bio: 'Кыймылга жана калыбына келүүгө колдоо.', m9Role: 'Гинекология', m9Bio: 'Аялдардын ден соолугуна сый мамиле.', m10Role: 'УЗИ', m10Bio: 'Кийинки кадамды ишенимдүү тандоо үчүн так сүрөттөө.' },
@@ -90,55 +90,55 @@ const additions = {
   }
 };
 Object.assign(additions.EN.form, {
-  generalRequest: 'General request — choose a doctor or leave blank',
-  doctor: 'Preferred doctor or team member',
-  mahabat: 'Mahabat Alieva — Doula / birth preparation (after doctor consultation)',
-  madison: 'Madison Smith — Physical therapy (after doctor consultation)',
-  nargiza: 'Nargiza Islamova — Ultrasound (after doctor consultation)',
-  requestNote: 'You can request any team member. Ultrasound, physical therapy and doula services are discussed with a doctor first; this sends a request, not a confirmed booking.',
+  generalRequest: 'Not sure? Leave blank',
+  doctor: 'Choose a doctor (optional)',
+  mahabat: 'Mahabat Alieva — Doula',
+  madison: 'Madison Smith — Physical therapy',
+  nargiza: 'Nargiza Islamova — Ultrasound',
+  requestNote: 'This sends a request, not a confirmed appointment. Ask a doctor about ultrasound, physical therapy or doula care.',
   requestDoctor: 'Request appointment'
 });
 Object.assign(additions.RU.form, {
-  generalRequest: 'Общий запрос — выберите врача или оставьте поле пустым',
-  doctor: 'Предпочтительный врач или специалист команды',
-  mahabat: 'Mahabat Alieva — доула / подготовка к родам (после консультации врача)',
-  madison: 'Madison Smith — физиотерапия (после консультации врача)',
-  nargiza: 'Nargiza Islamova — УЗИ (после консультации врача)',
-  requestNote: 'Можно выбрать любого специалиста команды. УЗИ, физиотерапия и услуги доулы обсуждаются сначала с врачом; форма отправляет запрос, а не подтверждает запись.',
+  generalRequest: 'Не уверены? Оставьте поле пустым',
+  doctor: 'Выберите врача (необязательно)',
+  mahabat: 'Mahabat Alieva — доула',
+  madison: 'Madison Smith — физиотерапия',
+  nargiza: 'Nargiza Islamova — УЗИ',
+  requestNote: 'Это запрос, а не подтверждённая запись. УЗИ, физиотерапию и услуги доулы сначала обсудите с врачом.',
   requestDoctor: 'Записаться к врачу'
 });
 Object.assign(additions.KG.form, {
-  generalRequest: 'Жалпы суроо — дарыгерди тандаңыз же бош калтырыңыз',
-  doctor: 'Каалаган дарыгер же команда мүчөсү',
-  mahabat: 'Mahabat Alieva — дула / төрөткө даярдык (дарыгердин кеңешинен кийин)',
-  madison: 'Madison Smith — физиотерапия (дарыгердин кеңешинен кийин)',
-  nargiza: 'Nargiza Islamova — УЗИ (дарыгердин кеңешинен кийин)',
-  requestNote: 'Команданын каалаган мүчөсүнө суроо жөнөтө аласыз. УЗИ, физиотерапия жана дуланын кызматтары адегенде дарыгер менен талкууланат; бул форма суроо жөнөтөт, кабыл алууну ырастабайт.',
+  generalRequest: 'Билбей жатасызбы? Бош калтырыңыз',
+  doctor: 'Дарыгерди тандаңыз (милдеттүү эмес)',
+  mahabat: 'Mahabat Alieva — дула',
+  madison: 'Madison Smith — физиотерапия',
+  nargiza: 'Nargiza Islamova — УЗИ',
+  requestNote: 'Бул суроо гана, кабыл алуу ырасталган жок. УЗИ, физиотерапия жана дула кызматтарын адегенде дарыгер менен талкуулаңыз.',
   requestDoctor: 'Дарыгерге жазылуу'
 });
 Object.assign(additions.EN.form, {
   year: 'Year', month: 'Month', day: 'Day',
   selectYear: 'Select year', selectMonth: 'Select month', selectDay: 'Select day',
-  surname: "Patient's surname <span>*</span>",
-  name: "Patient's name <span>*</span>",
-  birthdate: "Patient's date of birth <span>*</span>",
-  childBookingNote: "Booking for a child? Enter the child's name and date of birth, and your phone number."
+  surname: "Surname <span>*</span>",
+  name: "Name <span>*</span>",
+  birthdate: "Date of birth <span>*</span>",
+  childBookingNote: "For a child, enter the child's details and your phone number."
 });
 Object.assign(additions.RU.form, {
   year: 'Год', month: 'Месяц', day: 'День',
   selectYear: 'Выберите год', selectMonth: 'Выберите месяц', selectDay: 'Выберите день',
-  surname: 'Фамилия пациента <span>*</span>',
-  name: 'Имя пациента <span>*</span>',
-  birthdate: 'Дата рождения пациента <span>*</span>',
-  childBookingNote: 'Записываете ребёнка? Укажите имя и дату рождения ребёнка, а также свой номер телефона.'
+  surname: 'Фамилия <span>*</span>',
+  name: 'Имя <span>*</span>',
+  birthdate: 'Дата рождения <span>*</span>',
+  childBookingNote: 'Для записи ребёнка укажите его данные и свой номер телефона.'
 });
 Object.assign(additions.KG.form, {
   year: 'Жыл', month: 'Ай', day: 'Күн',
   selectYear: 'Жылды тандаңыз', selectMonth: 'Айды тандаңыз', selectDay: 'Күндү тандаңыз',
-  surname: 'Бейтаптын фамилиясы <span>*</span>',
-  name: 'Бейтаптын аты <span>*</span>',
-  birthdate: 'Бейтаптын туулган күнү <span>*</span>',
-  childBookingNote: 'Балага жазылып жатасызбы? Баланын атын жана туулган күнүн, ошондой эле өзүңүздүн телефон номериңизди жазыңыз.'
+  surname: 'Фамилиясы <span>*</span>',
+  name: 'Аты <span>*</span>',
+  birthdate: 'Туулган күнү <span>*</span>',
+  childBookingNote: 'Бала үчүн анын маалыматын жана өзүңүздүн телефон номериңизди жазыңыз.'
 });
 Object.assign(additions.EN.contact, {
   phone: '+996 770 231 813',
