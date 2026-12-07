@@ -68,6 +68,33 @@ footer{background:var(--dark);border-top-color:var(--dark);color:#fff}
 .clinic-info-item p{margin:0;color:var(--ink);font-size:.86rem}
 .clinic-info-contacts{display:flex;flex-wrap:wrap;gap:6px 14px}
 .clinic-info-contacts a{color:var(--dark);font-size:.84rem;font-weight:700;text-decoration:underline;text-decoration-color:#c8d2cc;text-underline-offset:3px}
+.nav-wrap{gap:16px}
+.site-nav{gap:16px}
+.language-switcher button{padding:.45rem .35rem}
+.hero-grid>*,.split-grid>*,.offering-grid>*,.about-cards>*,.team-grid>*,.org-grid>*,.appointment-grid>*,.contact-grid>*,.footer-wrap>*{min-width:0}
+img,iframe{max-width:100%}
+.clinic-info-item>div,.team-card-info,.section-copy,.contact-details,.location-card{min-width:0}
+.team-card h3,.team-card p,.team-card small,.service-specialists a,.map-link{overflow-wrap:anywhere}
+@media(max-width:1050px){
+  .nav-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"brand menu cta language";gap:12px;position:relative;min-height:70px}
+  .brand{grid-area:brand;min-width:0}
+  .brand-logo{width:150px;max-width:100%;height:auto}
+  .menu-toggle{display:block;grid-area:menu;min-height:44px;margin-left:0;white-space:nowrap}
+  .mobile-cta{grid-area:cta;display:inline-flex;min-height:44px}
+  .language-switcher{grid-area:language;gap:2px;margin-left:0}
+  .site-nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:11;margin:0;padding:12px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:3px;box-shadow:0 10px 20px #17201f10}
+  .site-nav.open{display:flex}
+  .site-nav a{padding:10px;white-space:normal}
+  .nav-cta{text-align:center}
+}
+@media(max-width:720px){
+  .nav-wrap{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand menu" "language cta";gap:8px 12px;padding-block:10px}
+  .language-switcher{justify-self:start}
+  .language-switcher button{justify-content:center;min-width:44px;min-height:44px;padding:.35rem .45rem}
+  .mobile-cta{justify-self:end;padding:.55rem .75rem}
+  .site-nav a,.nav-cta{white-space:normal}
+  h1 span,h2 span{overflow-wrap:anywhere}
+}
 .clinic-info-contacts a:hover{color:var(--orange-dark)}
 .opening-hours-card{margin-top:24px;padding:20px;border:1px solid var(--line);border-radius:12px;background:#fff}
 .opening-hours-heading{display:flex;align-items:center;gap:11px}
