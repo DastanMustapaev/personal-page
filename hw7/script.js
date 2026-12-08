@@ -51,7 +51,6 @@ const translations = {
 
 const additions = {
   EN: {
-    actions: { menu: 'Menu', book: 'Book now' },
     hero: { draft: '', trust: 'For local families, expats and travellers' },
     appointment: { intro: 'Fill in your details. WhatsApp will open with your request.' },
     services: { dailyText: 'Adult and pediatric consultations in one centre.', specialists: 'Choose a specialist to preselect them in your appointment request:', preventiveSpecialists: 'For growth and development checks, start with a pediatric consultation; for adult check-ups, choose family medicine or internal medicine. The team will advise which tests are right for you.', ultrasoundBy: 'Ultrasound:', birthPreparationBy: 'birth preparation:', physicalTherapyBy: 'physical therapy:', additionalRouting: 'Additional services are not booked directly. First request a doctor consultation; the doctor will advise you and help arrange the appropriate service.' },
