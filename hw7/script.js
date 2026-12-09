@@ -203,19 +203,43 @@ Object.assign(additions.EN.contact, {
   phone: '+996 770 231 813',
   email: 'medicalcenter@mercymed.kg',
   whatsapp: 'WhatsApp',
-  instagram: '@mercymed.kg'
+  instagram: '@mercymed.kg',
+  callUs: 'Call us',
+  copy: 'Copy',
+  copySuccess: 'Phone number copied!',
+  copyFailure: 'Could not copy the phone number. Please copy it manually.',
+  whatsappLabel: 'WhatsApp',
+  whatsappAction: 'Open WhatsApp conversation',
+  instagramLabel: 'Instagram',
+  emailLabel: 'Email'
 });
 Object.assign(additions.RU.contact, {
   phone: '+996 770 231 813',
   email: 'medicalcenter@mercymed.kg',
   whatsapp: 'WhatsApp',
-  instagram: '@mercymed.kg'
+  instagram: '@mercymed.kg',
+  callUs: 'Позвонить',
+  copy: 'Копировать',
+  copySuccess: 'Номер телефона скопирован!',
+  copyFailure: 'Не удалось скопировать номер. Скопируйте его вручную.',
+  whatsappLabel: 'WhatsApp',
+  whatsappAction: 'Открыть чат в WhatsApp',
+  instagramLabel: 'Instagram',
+  emailLabel: 'Эл. почта'
 });
 Object.assign(additions.KG.contact, {
   phone: '+996 770 231 813',
   email: 'medicalcenter@mercymed.kg',
   whatsapp: 'WhatsApp',
-  instagram: '@mercymed.kg'
+  instagram: '@mercymed.kg',
+  callUs: 'Чалуу',
+  copy: 'Көчүрүү',
+  copySuccess: 'Телефон номери көчүрүлдү!',
+  copyFailure: 'Номерди көчүрүү мүмкүн болгон жок. Аны кол менен көчүрүңүз.',
+  whatsappLabel: 'WhatsApp',
+  whatsappAction: 'WhatsAppта сүйлөшүүнү ачуу',
+  instagramLabel: 'Instagram',
+  emailLabel: 'Электрондук почта'
 });
 Object.assign(additions.EN.team, {
   intro: 'Meet MercyMed’s clinicians and care team, with specialties and background from the clinic’s materials.',
@@ -332,6 +356,49 @@ function updateLanguage(language) {
 
 document.querySelectorAll('[data-language]').forEach((option) => {
   option.addEventListener('click', () => updateLanguage(option.dataset.language));
+});
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch (error) {
+      if (typeof document.execCommand !== 'function') throw error;
+    }
+  }
+
+  const temporaryInput = document.createElement('textarea');
+  temporaryInput.value = text;
+  temporaryInput.setAttribute('readonly', '');
+  temporaryInput.style.position = 'fixed';
+  temporaryInput.style.opacity = '0';
+  document.body.append(temporaryInput);
+  let copied = false;
+  try {
+    temporaryInput.select();
+    copied = typeof document.execCommand === 'function' && document.execCommand('copy');
+  } finally {
+    temporaryInput.remove();
+  }
+  if (!copied) throw new Error('Clipboard copy was not permitted');
+}
+
+document.querySelector('[data-copy-phone]')?.addEventListener('click', async () => {
+  const phone = document.querySelector('.contact-phone')?.textContent.trim();
+  const status = document.querySelector('.copy-phone-status');
+  if (!phone || !status) return;
+
+  const messageKey = 'contact.copySuccess';
+  try {
+    await copyTextToClipboard(phone);
+  } catch {
+    status.dataset.i18n = 'contact.copyFailure';
+    status.textContent = getValue(currentLanguage, 'contact.copyFailure');
+    return;
+  }
+  status.dataset.i18n = messageKey;
+  status.textContent = getValue(currentLanguage, messageKey);
 });
 
 const menuToggle = document.querySelector('.menu-toggle');
