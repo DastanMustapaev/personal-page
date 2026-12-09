@@ -76,7 +76,13 @@ const additions = {
     info: { title: 'Clinic information', address: 'Address', addressValue: 'Tunguch microdistrict, near Ayu Grand, Bishkek.', openingHours: 'Doctor availability', availabilityNote: 'Monday–Thursday, 9:00–17:00. Friday, 8:30–17:00. Weekend hours are not listed.', phoneWhatsapp: 'Phone / WhatsApp', call: 'Call', whatsapp: 'WhatsApp', clockIcon: 'Clock' },
     form: { surname: 'Surname <span>*</span>', name: 'Name <span>*</span>', birthdate: 'Date of birth <span>*</span>', phone: 'Phone number <span>*</span>', doctor: 'Preferred doctor or consultation', choose: 'Choose an option', adult: 'General adult consultation', pediatric: 'General pediatric consultation', jonathan: 'Jonathan Williams — Pediatrics', irina: 'Irina Pak — Family Medicine', nasyikat: 'Nasyikat Dononbaeva — Internal Medicine / Pulmonology', nabat: 'Nabat Gasimova — Pediatrics / Intensivist', nancy: 'Nancy Yau — Pediatrics', lukas: 'Lukas Meyer-Landholt — Pediatrics / Oncology', simbat: 'Simbat Sadyrbaeva — Gynecology', other: 'Other / not sure yet', preview: 'Continue to WhatsApp <span aria-hidden="true">↗</span>', missing: { surname: 'Please enter your surname.', name: 'Please enter your name.', birthdate: 'Please enter your date of birth.', phone: 'Please enter your phone number.' }, invalidDate: 'Please enter a valid date of birth.', futureDate: 'Date of birth cannot be in the future.', invalidPhone: 'Please enter a valid phone number, for example +996 770 231 813.', doctorDefault: 'General consultation', awaitingReview: 'Request ready', awaitingReviewText: 'WhatsApp will open with a prepared message for MercyMed.', whatsappMessage: 'Hello MercyMed, I would like to request an appointment.%0AName: {name} {surname}%0ADate of birth: {birthdate}%0APhone: {phone}%0AConsultation: {doctor}' },
     contact: { eyebrow: '07 / Contact', phone: '☎ Call MercyMed: +996 770 231 813', email: '✉ Email MercyMed: medicalcenter@mercymed.kg', whatsapp: '▣ Chat with MercyMed on WhatsApp', instagram: 'Follow us on Instagram', instagramText: '@mercymed.kg · See updates and news', locationTitle: 'Find MercyMed', digisTitle: '2GIS location', openGoogle: 'Open Google Maps ↗', open2gis: 'Open 2GIS ↗' },
-    footer: { tagline: 'Evidence-based care for the whole family.', note: '© 2026 MercyMed' }
+    footer: {
+      tagline: 'Evidence-based care for the whole family.',
+      mainTitle: 'Main navigation', patientTitle: 'Patient information', contactTitle: 'Contact',
+      home: 'Home', about: 'About Us', services: 'Services', team: 'Our Team', organisations: 'For Organisations',
+      appointment: 'Appointment Request', faq: 'Frequently Asked Questions', contact: 'Contact',
+      phone: 'Phone', whatsapp: 'WhatsApp', instagram: 'Instagram', email: 'Email', odoctor: 'Odoctor'
+    }
   },
   RU: {
     meta: { title: 'MercyMed | Доказательная медицина для всей семьи' },
@@ -106,7 +112,13 @@ const additions = {
     info: { title: 'Информация о клинике', address: 'Адрес', addressValue: 'Микрорайон Тунгуч, рядом с Ayu Grand, Бишкек.', openingHours: 'Расписание врачей', availabilityNote: 'Понедельник–четверг, 9:00–17:00. Пятница, 8:30–17:00. Расписание на выходные не указано.', phoneWhatsapp: 'Телефон / WhatsApp', call: 'Позвонить', whatsapp: 'WhatsApp', clockIcon: 'Часы' },
     form: { surname: 'Фамилия <span>*</span>', name: 'Имя <span>*</span>', birthdate: 'Дата рождения <span>*</span>', phone: 'Номер телефона <span>*</span>', doctor: 'Предпочтительный врач или консультация', choose: 'Выберите вариант', adult: 'Общая консультация для взрослых', pediatric: 'Общая консультация для детей', jonathan: 'Jonathan Williams — педиатрия', irina: 'Irina Pak — семейная медицина', nasyikat: 'Nasyikat Dononbaeva — терапия / пульмонология', nabat: 'Nabat Gasimova — педиатр / реаниматолог', nancy: 'Nancy Yau — педиатрия', lukas: 'Lukas Meyer-Landholt — педиатрия / онкология', simbat: 'Simbat Sadyrbaeva — гинекология', other: 'Другое / пока не уверены', preview: 'Перейти в WhatsApp <span aria-hidden="true">↗</span>', missing: { surname: 'Введите фамилию.', name: 'Введите имя.', birthdate: 'Введите дату рождения.', phone: 'Введите номер телефона.' }, invalidDate: 'Введите корректную дату рождения.', futureDate: 'Дата рождения не может быть в будущем.', invalidPhone: 'Введите корректный номер телефона, например +996 770 231 813.', doctorDefault: 'Общая консультация', awaitingReview: 'Запрос готов', awaitingReviewText: 'WhatsApp откроется с подготовленным сообщением для MercyMed.', whatsappMessage: 'Здравствуйте, MercyMed! Хочу записаться на приём.%0AИмя: {name} {surname}%0AДата рождения: {birthdate}%0AТелефон: {phone}%0AКонсультация: {doctor}' },
     contact: { eyebrow: '07 / Контакты', phone: '☎ Позвонить в MercyMed: +996 770 231 813', email: '✉ Написать MercyMed: medicalcenter@mercymed.kg', whatsapp: '▣ Написать в WhatsApp', instagram: 'Мы в Instagram', instagramText: '@mercymed.kg · Новости и обновления', locationTitle: 'Найти MercyMed', digisTitle: 'Расположение в 2GIS', openGoogle: 'Открыть Google Maps ↗', open2gis: 'Открыть 2GIS ↗' },
-    footer: { tagline: 'Доказательная медицина для всей семьи.', note: '© 2026 MercyMed' }
+    footer: {
+      tagline: 'Доказательная медицина для всей семьи.',
+      mainTitle: 'Навигация', patientTitle: 'Информация для пациентов', contactTitle: 'Контакты',
+      home: 'Главная', about: 'О нас', services: 'Услуги', team: 'Наша команда', organisations: 'Для организаций',
+      appointment: 'Запрос на приём', faq: 'Часто задаваемые вопросы', contact: 'Контакты',
+      phone: 'Телефон', whatsapp: 'WhatsApp', instagram: 'Instagram', email: 'Эл. почта', odoctor: 'Odoctor'
+    }
   },
   KG: {
     meta: { title: 'MercyMed | Бүт үй-бүлө үчүн далилдүү медицина' },
@@ -136,7 +148,13 @@ const additions = {
     info: { title: 'Клиника жөнүндө маалымат', address: 'Дарек', addressValue: 'Тунгуч кичи району, Ayu Grand жанында, Бишкек.', openingHours: 'Дарыгерлердин кабыл алуу убактысы', availabilityNote: 'Дүйшөмбү–бейшемби, 9:00–17:00. Жума, 8:30–17:00. Дем алыш күндөрүнүн графиги көрсөтүлгөн эмес.', phoneWhatsapp: 'Телефон / WhatsApp', call: 'Чалуу', whatsapp: 'WhatsApp', clockIcon: 'Саат' },
     form: { surname: 'Фамилия <span>*</span>', name: 'Аты <span>*</span>', birthdate: 'Туулган күнү <span>*</span>', phone: 'Телефон номери <span>*</span>', doctor: 'Каалаган дарыгер же кеңеш', choose: 'Вариантты тандаңыз', adult: 'Чоңдор үчүн жалпы кеңеш', pediatric: 'Балдар үчүн жалпы кеңеш', jonathan: 'Jonathan Williams — педиатрия', irina: 'Irina Pak — үй-бүлөлүк медицина', nasyikat: 'Nasyikat Dononbaeva — ички оорулар / пульмонология', nabat: 'Nabat Gasimova — педиатр / реаниматолог', nancy: 'Nancy Yau — педиатрия', lukas: 'Lukas Meyer-Landholt — педиатрия / онкология', simbat: 'Simbat Sadyrbaeva — гинекология', other: 'Башка / азырынча билбейм', preview: 'WhatsAppка өтүү <span aria-hidden="true">↗</span>', missing: { surname: 'Фамилияңызды жазыңыз.', name: 'Атыңызды жазыңыз.', birthdate: 'Туулган күнүңүздү жазыңыз.', phone: 'Телефон номериңизди жазыңыз.' }, invalidDate: 'Туулган күнүңүздү туура жазыңыз.', futureDate: 'Туулган күн келечекте боло албайт.', invalidPhone: 'Телефон номериңизди туура жазыңыз, мисалы +996 770 231 813.', doctorDefault: 'Жалпы кеңеш', awaitingReview: 'Суроо даяр', awaitingReviewText: 'WhatsApp MercyMed үчүн даярдалган билдирүү менен ачылат.', whatsappMessage: 'Саламатсызбы, MercyMed! Кабыл алууга жазылгым келет.%0AАты-жөнү: {name} {surname}%0AТуулган күнү: {birthdate}%0AТелефон: {phone}%0AКеңеш: {doctor}' },
     contact: { eyebrow: '07 / Байланыш', phone: '☎ MercyMedге чалуу: +996 770 231 813', email: '✉ MercyMedге жазуу: medicalcenter@mercymed.kg', whatsapp: '▣ WhatsApp аркылуу жазуу', instagram: 'Биз Instagramдабыз', instagramText: '@mercymed.kg · Жаңылыктар жана маалымат', locationTitle: 'MercyMedди табыңыз', digisTitle: '2GISтеги жайгашкан жер', openGoogle: 'Google Maps ачуу ↗', open2gis: '2GIS ачуу ↗' },
-    footer: { tagline: 'Бүт үй-бүлө үчүн далилдерге негизделген медицина.', note: '© 2026 MercyMed' }
+    footer: {
+      tagline: 'Бүт үй-бүлө үчүн далилдерге негизделген медицина.',
+      mainTitle: 'Негизги бөлүмдөр', patientTitle: 'Бейтаптар үчүн маалымат', contactTitle: 'Байланыш',
+      home: 'Башкы бет', about: 'Биз жөнүндө', services: 'Кызматтар', team: 'Биздин команда', organisations: 'Уюмдар үчүн',
+      appointment: 'Кабыл алууга суроо жөнөтүү', faq: 'Көп берилүүчү суроолор', contact: 'Байланыш',
+      phone: 'Телефон', whatsapp: 'WhatsApp', instagram: 'Instagram', email: 'Электрондук почта', odoctor: 'Odoctor'
+    }
   }
 };
 Object.assign(additions.EN.form, {
@@ -211,7 +229,9 @@ Object.assign(additions.EN.contact, {
   whatsappLabel: 'WhatsApp',
   whatsappAction: 'Open WhatsApp conversation',
   instagramLabel: 'Instagram',
-  emailLabel: 'Email'
+  emailLabel: 'Email',
+  odoctorLabel: 'Find us on Odoctor',
+  odoctorDescription: 'View our clinic profile on Odoctor'
 });
 Object.assign(additions.RU.contact, {
   phone: '+996 770 231 813',
@@ -225,7 +245,9 @@ Object.assign(additions.RU.contact, {
   whatsappLabel: 'WhatsApp',
   whatsappAction: 'Открыть чат в WhatsApp',
   instagramLabel: 'Instagram',
-  emailLabel: 'Эл. почта'
+  emailLabel: 'Эл. почта',
+  odoctorLabel: 'Найдите нас на Odoctor',
+  odoctorDescription: 'Посмотрите профиль нашей клиники на Odoctor'
 });
 Object.assign(additions.KG.contact, {
   phone: '+996 770 231 813',
@@ -239,7 +261,9 @@ Object.assign(additions.KG.contact, {
   whatsappLabel: 'WhatsApp',
   whatsappAction: 'WhatsAppта сүйлөшүүнү ачуу',
   instagramLabel: 'Instagram',
-  emailLabel: 'Электрондук почта'
+  emailLabel: 'Электрондук почта',
+  odoctorLabel: 'Бизди Odoctorдон табыңыз',
+  odoctorDescription: 'Клиникабыздын Odoctorдогу профилин көрүңүз'
 });
 Object.assign(additions.EN.team, {
   intro: 'Meet MercyMed’s clinicians and care team, with specialties and background from the clinic’s materials.',
@@ -597,4 +621,5 @@ form?.addEventListener('submit', (event) => {
   }, 150);
 });
 
+document.querySelector('[data-current-year]').textContent = String(new Date().getFullYear());
 updateLanguage(currentLanguage);
