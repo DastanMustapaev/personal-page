@@ -95,7 +95,10 @@ Object.assign(additions.EN.form, {
   madison: 'Madison Smith — Physical therapy',
   nargiza: 'Nargiza Islamova — Ultrasound',
   requestNote: 'This sends a request, not a confirmed appointment. Ask a doctor about ultrasound, physical therapy or doula care.',
-  requestDoctor: 'Request appointment'
+  requestDoctor: 'Request appointment',
+  requestDescription: 'What would you like help with? (optional)',
+  requestHelp: 'Share any questions or details that could help our team respond.',
+  requestSummary: 'Request'
 });
 Object.assign(additions.RU.form, {
   generalRequest: 'Не уверены? Оставьте поле пустым',
@@ -104,7 +107,10 @@ Object.assign(additions.RU.form, {
   madison: 'Madison Smith — физиотерапия',
   nargiza: 'Nargiza Islamova — УЗИ',
   requestNote: 'Это запрос, а не подтверждённая запись. УЗИ, физиотерапию и услуги доулы сначала обсудите с врачом.',
-  requestDoctor: 'Записаться к врачу'
+  requestDoctor: 'Записаться к врачу',
+  requestDescription: 'С чем вы хотели бы обратиться? (необязательно)',
+  requestHelp: 'Напишите вопрос или детали, которые помогут нам ответить.',
+  requestSummary: 'Запрос'
 });
 Object.assign(additions.KG.form, {
   generalRequest: 'Билбей жатасызбы? Бош калтырыңыз',
@@ -113,7 +119,10 @@ Object.assign(additions.KG.form, {
   madison: 'Madison Smith — физиотерапия',
   nargiza: 'Nargiza Islamova — УЗИ',
   requestNote: 'Бул суроо гана, кабыл алуу ырасталган жок. УЗИ, физиотерапия жана дула кызматтарын адегенде дарыгер менен талкуулаңыз.',
-  requestDoctor: 'Дарыгерге жазылуу'
+  requestDoctor: 'Дарыгерге жазылуу',
+  requestDescription: 'Кайсы маселе боюнча жардам керек? (милдеттүү эмес)',
+  requestHelp: 'Жооп берүүгө жардам бере турган сурооңузду же маалыматты жазыңыз.',
+  requestSummary: 'Суроо'
 });
 Object.assign(additions.EN.form, {
   year: 'Year', month: 'Month', day: 'Day',
@@ -455,12 +464,14 @@ form?.addEventListener('submit', (event) => {
   const doctor = doctorSelect?.value
     ? doctorSelect.selectedOptions[0].textContent
     : translations[currentLanguage].form.doctorDefault;
+  const requestText = String(data.get('request') ?? '').trim();
   const message = translations[currentLanguage].form.whatsappMessage
     .replace('{name}', data.get('name'))
     .replace('{surname}', data.get('surname'))
     .replace('{birthdate}', birthdate)
     .replace('{phone}', data.get('phone'))
-    .replace('{doctor}', doctor);
+    .replace('{doctor}', doctor)
+    + (requestText ? `%0A${translations[currentLanguage].form.requestSummary}: ${requestText}` : '');
   formMessage.innerHTML = `<strong>${translations[currentLanguage].form.awaitingReview}</strong><br>${translations[currentLanguage].form.awaitingReviewText}`;
   formMessage.className = 'form-message success';
   window.setTimeout(() => {
