@@ -53,12 +53,29 @@ const additions = {
   EN: {
     hero: { draft: '', trust: 'For local families, expats and travellers' },
     appointment: { intro: 'Fill in your details. WhatsApp will open with your request.' },
+    faq: {
+      eyebrow: '06 / Helpful answers', title: 'Frequently Asked Questions',
+      q1: 'Do I need to see a doctor before an ultrasound or laboratory test?',
+      a1: 'Yes. Ultrasound and other additional services are not booked directly. First request a doctor consultation; the doctor can advise you and help arrange the appropriate service. The team can also advise which laboratory tests are right for you.',
+      q2: 'Can I receive treatment or medication at MercyMed?',
+      a2: 'MercyMed provides doctor consultations and treatment. The available information does not specify whether medication is dispensed at the clinic, so contact the team to ask about your needs.',
+      q3: 'Which languages do the doctors speak?',
+      a3: 'Consultations and medical reports are available in Kyrgyz, Russian, English, Chinese, German and French.',
+      q4: 'Do you provide consultations for both children and adults?',
+      a4: 'Yes. MercyMed provides pediatric and adult consultations at one centre.',
+      q5: 'How do I request an appointment?',
+      a5: 'Complete the appointment request form on this website. WhatsApp will open with your prepared request. Sending a request does not confirm an appointment.',
+      q6: 'Do you provide medical certificates and documents?',
+      a6: 'MercyMed lists medical documents and certificates for schools, flights, travel, employment and insurance. Contact the clinic to ask about the document you need.',
+      q7: 'How can I contact the clinic?',
+      a7: 'Call or WhatsApp MercyMed at +996 770 231 813, or email medicalcenter@mercymed.kg.'
+    },
     services: { dailyText: 'Adult and pediatric consultations in one centre.', specialists: 'Choose a specialist to preselect them in your appointment request:', preventiveSpecialists: 'For growth and development checks, start with a pediatric consultation; for adult check-ups, choose family medicine or internal medicine. The team will advise which tests are right for you.', ultrasoundBy: 'Ultrasound:', birthPreparationBy: 'birth preparation:', physicalTherapyBy: 'physical therapy:', additionalRouting: 'Additional services are not booked directly. First request a doctor consultation; the doctor will advise you and help arrange the appropriate service.' },
     about: { mobile: 'Mobile clinics · the heart of MercyMed', years: 'Years of mobile outreach', yearsText: 'Charitable clinics have brought medical support to communities across different regions.', opened: 'Bishkek clinic opened', openedText: 'An outpatient centre for families, local residents and international visitors.' },
     team: { note: 'MercyMed team profiles.', m1Role: 'Director / Doula', m1Bio: 'Supporting families from preparation to care.', m2Role: 'Chief Doctor / Pediatrics', m2Bio: 'Care for children and their families.', m3Role: 'Pediatrics / Family Medicine', m3Bio: 'Whole-family care across every stage.', m4Role: 'Internal Medicine / Pulmonology', m4Bio: 'Thoughtful care for lasting health.', m5Role: 'Pediatric / Intensivist', m5Bio: 'Calm, attentive pediatric expertise.', m6Role: 'Pediatrics', m6Bio: 'Helping young patients feel at ease.', m7Role: 'Pediatrics / Oncology', m7Bio: 'International experience, close to home.', m8Role: 'Physical Therapist', m8Bio: 'Supporting movement and recovery.', m9Role: 'Gynecology', m9Bio: "Respectful care for women's health.", m10Role: 'Ultrasound', m10Bio: 'Clear imaging for confident next steps.' },
     info: { title: 'Clinic information', address: 'Address', addressValue: 'Tunguch microdistrict, near Ayu Grand, Bishkek.', openingHours: 'Doctor availability', availabilityNote: 'Monday–Thursday, 9:00–17:00. Friday, 8:30–17:00. Weekend hours are not listed.', phoneWhatsapp: 'Phone / WhatsApp', call: 'Call', whatsapp: 'WhatsApp', clockIcon: 'Clock' },
     form: { surname: 'Surname <span>*</span>', name: 'Name <span>*</span>', birthdate: 'Date of birth <span>*</span>', phone: 'Phone number <span>*</span>', doctor: 'Preferred doctor or consultation', choose: 'Choose an option', adult: 'General adult consultation', pediatric: 'General pediatric consultation', jonathan: 'Jonathan Williams — Pediatrics', irina: 'Irina Pak — Family Medicine', nasyikat: 'Nasyikat Dononbaeva — Internal Medicine / Pulmonology', nabat: 'Nabat Gasimova — Pediatrics / Intensivist', nancy: 'Nancy Yau — Pediatrics', lukas: 'Lukas Meyer-Landholt — Pediatrics / Oncology', simbat: 'Simbat Sadyrbaeva — Gynecology', other: 'Other / not sure yet', preview: 'Continue to WhatsApp <span aria-hidden="true">↗</span>', missing: { surname: 'Please enter your surname.', name: 'Please enter your name.', birthdate: 'Please enter your date of birth.', phone: 'Please enter your phone number.' }, invalidDate: 'Please enter a valid date of birth.', futureDate: 'Date of birth cannot be in the future.', invalidPhone: 'Please enter a valid phone number, for example +996 770 231 813.', doctorDefault: 'General consultation', awaitingReview: 'Request ready', awaitingReviewText: 'WhatsApp will open with a prepared message for MercyMed.', whatsappMessage: 'Hello MercyMed, I would like to request an appointment.%0AName: {name} {surname}%0ADate of birth: {birthdate}%0APhone: {phone}%0AConsultation: {doctor}' },
-    contact: { phone: '☎ Call MercyMed: +996 770 231 813', email: '✉ Email MercyMed: medicalcenter@mercymed.kg', whatsapp: '▣ Chat with MercyMed on WhatsApp', instagram: 'Follow us on Instagram', instagramText: '@mercymed.kg · See updates and news', locationTitle: 'Find MercyMed', digisTitle: '2GIS location', openGoogle: 'Open Google Maps ↗', open2gis: 'Open 2GIS ↗' },
+    contact: { eyebrow: '07 / Contact', phone: '☎ Call MercyMed: +996 770 231 813', email: '✉ Email MercyMed: medicalcenter@mercymed.kg', whatsapp: '▣ Chat with MercyMed on WhatsApp', instagram: 'Follow us on Instagram', instagramText: '@mercymed.kg · See updates and news', locationTitle: 'Find MercyMed', digisTitle: '2GIS location', openGoogle: 'Open Google Maps ↗', open2gis: 'Open 2GIS ↗' },
     footer: { tagline: 'Evidence-based care for the whole family.', note: '© 2026 MercyMed' }
   },
   RU: {
@@ -66,12 +83,29 @@ const additions = {
     actions: { menu: 'Меню', book: 'Записаться' },
     hero: { draft: '', trust: 'Для местных семей, экспатов и путешественников' },
     appointment: { intro: 'Заполните данные. В WhatsApp откроется ваше сообщение.' },
+    faq: {
+      eyebrow: '06 / Полезные ответы', title: 'Часто задаваемые вопросы',
+      q1: 'Нужно ли сначала проконсультироваться с врачом перед УЗИ или лабораторным анализом?',
+      a1: 'Да. На УЗИ и другие дополнительные услуги нельзя записаться напрямую. Сначала запросите консультацию врача: он подскажет, какая услуга вам подходит, и поможет её организовать. Команда также подскажет, какие лабораторные анализы подходят.',
+      q2: 'Можно ли получить лечение или лекарства в MercyMed?',
+      a2: 'В MercyMed проводят врачебные консультации и лечение. В доступной информации не указано, отпускают ли лекарства в клинике. Уточните у команды, какая помощь вам нужна.',
+      q3: 'На каких языках говорят врачи?',
+      a3: 'Консультации и медицинские заключения доступны на кыргызском, русском, английском, китайском, немецком и французском языках.',
+      q4: 'Вы консультируете и детей, и взрослых?',
+      a4: 'Да. В одном центре MercyMed проводятся консультации для детей и взрослых.',
+      q5: 'Как запросить запись на приём?',
+      a5: 'Заполните форму запроса на запись на этом сайте. Откроется WhatsApp с подготовленным сообщением. Отправка запроса ещё не подтверждает запись.',
+      q6: 'Вы выдаёте медицинские справки и документы?',
+      a6: 'MercyMed указывает медицинские документы и справки для школы, перелётов и поездок, работы и страхования. Свяжитесь с клиникой, чтобы уточнить, можно ли оформить нужный вам документ.',
+      q7: 'Как связаться с клиникой?',
+      a7: 'Позвоните или напишите в WhatsApp MercyMed по номеру +996 770 231 813 либо отправьте письмо на medicalcenter@mercymed.kg.'
+    },
     services: { dailyText: 'Консультации для взрослых и детей в одном центре.', specialists: 'Выберите специалиста — его имя появится в запросе на приём:', preventiveSpecialists: 'Для оценки роста и развития начните с консультации педиатра. Для взрослых выберите семейную медицину или терапию. Команда подскажет, какие обследования подойдут.', ultrasoundBy: 'УЗИ:', birthPreparationBy: 'подготовка к родам:', physicalTherapyBy: 'физиотерапия:', additionalRouting: 'Дополнительные услуги нельзя забронировать напрямую. Сначала запросите консультацию врача — он подскажет, какая услуга подойдёт, и поможет её организовать.' },
     about: { mobile: 'Мобильные клиники · сердце MercyMed', years: 'Лет мобильной помощи', yearsText: 'Благотворительные клиники помогают людям в разных регионах.', opened: 'Клиника в Бишкеке открылась', openedText: 'Амбулаторный центр для семей, жителей города и иностранных гостей.' },
     team: { note: 'Профили команды MercyMed.', m1Role: 'Директор / доула', m1Bio: 'Поддержка семей от подготовки до лечения.', m2Role: 'Главный врач / педиатрия', m2Bio: 'Помощь детям и их семьям.', m3Role: 'Педиатрия / семейная медицина', m3Bio: 'Помощь всей семье на каждом этапе.', m4Role: 'Терапия / пульмонология', m4Bio: 'Внимательная забота о здоровье.', m5Role: 'Педиатр / реаниматолог', m5Bio: 'Спокойная и внимательная помощь детям.', m6Role: 'Педиатрия', m6Bio: 'Помогаем маленьким пациентам чувствовать себя спокойно.', m7Role: 'Педиатрия / онкология', m7Bio: 'Международный опыт рядом с вами.', m8Role: 'Физиотерапевт', m8Bio: 'Поддержка движения и восстановления.', m9Role: 'Гинекология', m9Bio: 'Бережная забота о женском здоровье.', m10Role: 'УЗИ', m10Bio: 'Понятная диагностика для уверенных следующих шагов.' },
     info: { title: 'Информация о клинике', address: 'Адрес', addressValue: 'Микрорайон Тунгуч, рядом с Ayu Grand, Бишкек.', openingHours: 'Расписание врачей', availabilityNote: 'Понедельник–четверг, 9:00–17:00. Пятница, 8:30–17:00. Расписание на выходные не указано.', phoneWhatsapp: 'Телефон / WhatsApp', call: 'Позвонить', whatsapp: 'WhatsApp', clockIcon: 'Часы' },
     form: { surname: 'Фамилия <span>*</span>', name: 'Имя <span>*</span>', birthdate: 'Дата рождения <span>*</span>', phone: 'Номер телефона <span>*</span>', doctor: 'Предпочтительный врач или консультация', choose: 'Выберите вариант', adult: 'Общая консультация для взрослых', pediatric: 'Общая консультация для детей', jonathan: 'Jonathan Williams — педиатрия', irina: 'Irina Pak — семейная медицина', nasyikat: 'Nasyikat Dononbaeva — терапия / пульмонология', nabat: 'Nabat Gasimova — педиатр / реаниматолог', nancy: 'Nancy Yau — педиатрия', lukas: 'Lukas Meyer-Landholt — педиатрия / онкология', simbat: 'Simbat Sadyrbaeva — гинекология', other: 'Другое / пока не уверены', preview: 'Перейти в WhatsApp <span aria-hidden="true">↗</span>', missing: { surname: 'Введите фамилию.', name: 'Введите имя.', birthdate: 'Введите дату рождения.', phone: 'Введите номер телефона.' }, invalidDate: 'Введите корректную дату рождения.', futureDate: 'Дата рождения не может быть в будущем.', invalidPhone: 'Введите корректный номер телефона, например +996 770 231 813.', doctorDefault: 'Общая консультация', awaitingReview: 'Запрос готов', awaitingReviewText: 'WhatsApp откроется с подготовленным сообщением для MercyMed.', whatsappMessage: 'Здравствуйте, MercyMed! Хочу записаться на приём.%0AИмя: {name} {surname}%0AДата рождения: {birthdate}%0AТелефон: {phone}%0AКонсультация: {doctor}' },
-    contact: { phone: '☎ Позвонить в MercyMed: +996 770 231 813', email: '✉ Написать MercyMed: medicalcenter@mercymed.kg', whatsapp: '▣ Написать в WhatsApp', instagram: 'Мы в Instagram', instagramText: '@mercymed.kg · Новости и обновления', locationTitle: 'Найти MercyMed', digisTitle: 'Расположение в 2GIS', openGoogle: 'Открыть Google Maps ↗', open2gis: 'Открыть 2GIS ↗' },
+    contact: { eyebrow: '07 / Контакты', phone: '☎ Позвонить в MercyMed: +996 770 231 813', email: '✉ Написать MercyMed: medicalcenter@mercymed.kg', whatsapp: '▣ Написать в WhatsApp', instagram: 'Мы в Instagram', instagramText: '@mercymed.kg · Новости и обновления', locationTitle: 'Найти MercyMed', digisTitle: 'Расположение в 2GIS', openGoogle: 'Открыть Google Maps ↗', open2gis: 'Открыть 2GIS ↗' },
     footer: { tagline: 'Доказательная медицина для всей семьи.', note: '© 2026 MercyMed' }
   },
   KG: {
@@ -79,12 +113,29 @@ const additions = {
     actions: { menu: 'Меню', book: 'Жазылуу' },
     hero: { draft: '', trust: 'Жергиликтүү үй-бүлөлөр, экспаттар жана саякатчылар үчүн' },
     appointment: { intro: 'Маалыматыңызды жазыңыз. WhatsAppта билдирүүңүз ачылат.' },
+    faq: {
+      eyebrow: '06 / Пайдалуу жооптор', title: 'Көп берилүүчү суроолор',
+      q1: 'УЗИге же лабораториялык анализге чейин дарыгерге көрүнүү керекпи?',
+      a1: 'Ооба. УЗИ жана башка кошумча кызматтарга түз жазылуу каралган эмес. Адегенде дарыгердин кеңешине суроо жөнөтүңүз: дарыгер ылайыктуу кызмат боюнча кеңеш берип, аны уюштурууга жардам берет. Лабораториялык анализдерди тандоо боюнча да команда кеңеш берет.',
+      q2: 'MercyMedде дарыланууга же дары алууга болобу?',
+      a2: 'MercyMedде дарыгерлер кеңеш берип, дарылоо жүргүзүшөт. Дары-дармектер клиникада берилеби же жокпу, жеткиликтүү маалыматта көрсөтүлгөн эмес. Керектүү жардам тууралуу командадан тактаңыз.',
+      q3: 'Дарыгерлер кайсы тилдерде сүйлөшөт?',
+      a3: 'Кеңештер жана медициналык корутундулар кыргыз, орус, англис, кытай, немис жана француз тилдеринде берилет.',
+      q4: 'Балдарга да, чоңдорго да кеңеш бересиздерби?',
+      a4: 'Ооба. MercyMed бир борбордо балдарга жана чоңдорго кеңеш берет.',
+      q5: 'Кабыл алууга кантип суроо жөнөтөм?',
+      a5: 'Бул сайттагы кабыл алууга суроо жөнөтүү формасын толтуруңуз. Даяр билдирүү менен WhatsApp ачылат. Суроо жөнөтүү кабыл алуу ырасталды дегенди билдирбейт.',
+      q6: 'Медициналык маалымкаттарды жана документтерди бересиздерби?',
+      a6: 'MercyMed мектеп, учуу жана саякат, жумуш жана камсыздандыруу үчүн медициналык документтерди жана маалымкаттарды көрсөтөт. Керектүү документиңиз боюнча клиникадан тактаңыз.',
+      q7: 'Клиника менен кантип байланышсам болот?',
+      a7: 'MercyMedге +996 770 231 813 номери аркылуу чалыңыз же WhatsAppтан жазыңыз. Ошондой эле medicalcenter@mercymed.kg дарегине кат жөнөтсөңүз болот.'
+    },
     services: { dailyText: 'Чоңдорго жана балдарга бир борбордо кеңеш берилет.', specialists: 'Адисти тандасаңыз, анын аты кабыл алуу сурооңузга кошулат:', preventiveSpecialists: 'Өсүү жана өнүгүүнү текшерүү үчүн педиатрга кайрылыңыз; чоңдор үй-бүлөлүк медицина же ички оорулар дарыгерин тандай алышат. Команда ылайыктуу текшерүүлөрдү сунуштайт.', ultrasoundBy: 'УЗИ:', birthPreparationBy: 'төрөткө даярдык:', physicalTherapyBy: 'физиотерапия:', additionalRouting: 'Кошумча кызматтарды түздөн-түз жаздырууга болбойт. Адегенде дарыгердин кеңешине суроо жөнөтүңүз; дарыгер ылайыктуу кызматты сунуштап, аны уюштурууга жардам берет.' },
     about: { mobile: 'Мобилдик клиникалар · MercyMedдин жүрөгү', years: 'Мобилдик жардамдын жылдары', yearsText: 'Кайрымдуулук клиникалары ар кайсы аймактардагы адамдарга жардам берди.', opened: 'Бишкек клиникасы ачылды', openedText: 'Үй-бүлөлөр, жергиликтүү тургундар жана чет элдик коноктор үчүн амбулатордук борбор.' },
     team: { note: 'MercyMed командасынын профилдери.', m1Role: 'Директор / дула', m1Bio: 'Үй-бүлөлөргө даярдыктан кам көрүүгө чейин колдоо.', m2Role: 'Башкы дарыгер / педиатрия', m2Bio: 'Балдарга жана алардын үй-бүлөлөрүнө жардам.', m3Role: 'Педиатрия / үй-бүлөлүк медицина', m3Bio: 'Ар бир этапта бүт үй-бүлөгө жардам.', m4Role: 'Ички оорулар / пульмонология', m4Bio: 'Ден соолукка көңүл бурулган кам көрүү.', m5Role: 'Педиатр / реаниматолог', m5Bio: 'Балдарга тынч жана кылдат жардам.', m6Role: 'Педиатрия', m6Bio: 'Кичинекей бейтаптарга өзүн эркин сезүүгө жардам беребиз.', m7Role: 'Педиатрия / онкология', m7Bio: 'Эл аралык тажрыйба сизге жакын.', m8Role: 'Физиотерапевт', m8Bio: 'Кыймылга жана калыбына келүүгө колдоо.', m9Role: 'Гинекология', m9Bio: 'Аялдардын ден соолугуна сый мамиле.', m10Role: 'УЗИ', m10Bio: 'Кийинки кадамды ишенимдүү тандоо үчүн так сүрөттөө.' },
     info: { title: 'Клиника жөнүндө маалымат', address: 'Дарек', addressValue: 'Тунгуч кичи району, Ayu Grand жанында, Бишкек.', openingHours: 'Дарыгерлердин кабыл алуу убактысы', availabilityNote: 'Дүйшөмбү–бейшемби, 9:00–17:00. Жума, 8:30–17:00. Дем алыш күндөрүнүн графиги көрсөтүлгөн эмес.', phoneWhatsapp: 'Телефон / WhatsApp', call: 'Чалуу', whatsapp: 'WhatsApp', clockIcon: 'Саат' },
     form: { surname: 'Фамилия <span>*</span>', name: 'Аты <span>*</span>', birthdate: 'Туулган күнү <span>*</span>', phone: 'Телефон номери <span>*</span>', doctor: 'Каалаган дарыгер же кеңеш', choose: 'Вариантты тандаңыз', adult: 'Чоңдор үчүн жалпы кеңеш', pediatric: 'Балдар үчүн жалпы кеңеш', jonathan: 'Jonathan Williams — педиатрия', irina: 'Irina Pak — үй-бүлөлүк медицина', nasyikat: 'Nasyikat Dononbaeva — ички оорулар / пульмонология', nabat: 'Nabat Gasimova — педиатр / реаниматолог', nancy: 'Nancy Yau — педиатрия', lukas: 'Lukas Meyer-Landholt — педиатрия / онкология', simbat: 'Simbat Sadyrbaeva — гинекология', other: 'Башка / азырынча билбейм', preview: 'WhatsAppка өтүү <span aria-hidden="true">↗</span>', missing: { surname: 'Фамилияңызды жазыңыз.', name: 'Атыңызды жазыңыз.', birthdate: 'Туулган күнүңүздү жазыңыз.', phone: 'Телефон номериңизди жазыңыз.' }, invalidDate: 'Туулган күнүңүздү туура жазыңыз.', futureDate: 'Туулган күн келечекте боло албайт.', invalidPhone: 'Телефон номериңизди туура жазыңыз, мисалы +996 770 231 813.', doctorDefault: 'Жалпы кеңеш', awaitingReview: 'Суроо даяр', awaitingReviewText: 'WhatsApp MercyMed үчүн даярдалган билдирүү менен ачылат.', whatsappMessage: 'Саламатсызбы, MercyMed! Кабыл алууга жазылгым келет.%0AАты-жөнү: {name} {surname}%0AТуулган күнү: {birthdate}%0AТелефон: {phone}%0AКеңеш: {doctor}' },
-    contact: { phone: '☎ MercyMedге чалуу: +996 770 231 813', email: '✉ MercyMedге жазуу: medicalcenter@mercymed.kg', whatsapp: '▣ WhatsApp аркылуу жазуу', instagram: 'Биз Instagramдабыз', instagramText: '@mercymed.kg · Жаңылыктар жана маалымат', locationTitle: 'MercyMedди табыңыз', digisTitle: '2GISтеги жайгашкан жер', openGoogle: 'Google Maps ачуу ↗', open2gis: '2GIS ачуу ↗' },
+    contact: { eyebrow: '07 / Байланыш', phone: '☎ MercyMedге чалуу: +996 770 231 813', email: '✉ MercyMedге жазуу: medicalcenter@mercymed.kg', whatsapp: '▣ WhatsApp аркылуу жазуу', instagram: 'Биз Instagramдабыз', instagramText: '@mercymed.kg · Жаңылыктар жана маалымат', locationTitle: 'MercyMedди табыңыз', digisTitle: '2GISтеги жайгашкан жер', openGoogle: 'Google Maps ачуу ↗', open2gis: '2GIS ачуу ↗' },
     footer: { tagline: 'Бүт үй-бүлө үчүн далилдерге негизделген медицина.', note: '© 2026 MercyMed' }
   }
 };
@@ -300,9 +351,9 @@ const birthYearInput = document.querySelector('#birth-year');
 const birthMonthInput = document.querySelector('#birth-month');
 const birthDayInput = document.querySelector('#birth-day');
 const doctorSelect = document.querySelector('#doctor');
-document.querySelectorAll('.services-list details').forEach((details) => {
+document.querySelectorAll('.services-list details, .faq-list details').forEach((details) => {
   const summary = details.querySelector('summary');
-  const content = details.querySelector('.details-content');
+  const content = details.querySelector('.details-content, .faq-answer');
   if (!summary || !content) return;
 
   let isOpen = details.open;
