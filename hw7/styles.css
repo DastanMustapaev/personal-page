@@ -138,6 +138,8 @@ body{font-size:1.04rem}
 .faq-list summary{grid-template-columns:minmax(0,1fr) 24px;gap:20px;padding:22px 0}
 .faq-list summary>span:first-child{color:var(--ink);font-family:var(--serif);font-size:1.12rem;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
 .faq-list summary:focus-visible{outline:3px solid #f4a51c66;outline-offset:3px}
+.hero-visual .floating-card{position:relative;inset:auto;width:max-content;max-width:100%;margin-top:16px}
+.hero-visual .visual-caption{position:static;display:block;margin-top:12px;text-align:right}
 .faq-toggle{color:var(--orange-dark);font-size:1.6rem;line-height:1;font-weight:400}
 .faq-list details[open] .faq-toggle{font-size:0}
 .faq-list details[open] .faq-toggle::after{content:"−";font-size:1.6rem}
