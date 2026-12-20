@@ -1,0 +1,358 @@
+<div class="cms-drawer">
+  <div class="cms-drawer-header">
+    <div class="cms-brand-row">
+      <img class="cms-brand-logo" src="/images/Logos/logo02.jpeg" alt="MercyMed" />
+      <h1 class="cms-drawer-title">Staff CMS</h1>
+    </div>
+    <div class="cms-header-controls">
+      <span class="cms-mode-badge">{{ storage_mode }}</span>
+      <a class="cms-close-link" href="/cms.html?drawer=closed">Close CMS</a>
+      <a class="cms-close-link" href="/">Visitor Site</a>
+    </div>
+  </div>
+
+  <div class="cms-nav-links">
+    <a class="cms-nav-pill" href="#cms-ai">AI</a>
+    <a class="cms-nav-pill" href="#cms-hours">Hours</a>
+    <a class="cms-nav-pill" href="#cms-team">Team</a>
+    <a class="cms-nav-pill" href="#cms-services">Services</a>
+    <a class="cms-nav-pill" href="#cms-faq">FAQ</a>
+    <a class="cms-nav-pill" href="#cms-contact">Contact</a>
+  </div>
+
+  {% if message %}
+  <div class="cms-alert {% if message_type == 'error' %}cms-alert-error{% endif %}">
+    <p class="cms-alert-text">{{ message }}</p>
+  </div>
+  {% endif %}
+
+  {% if pending_draft %}
+  <div class="cms-pending-box">
+    <h2 class="cms-pending-title">Preview Pending Changes</h2>
+    <p class="cms-pending-text"><span class="cms-bold-text">Summary:</span> {{ pending_summary }}</p>
+    <p class="cms-pending-text">The website on the left shows your preview. Nothing is saved until you click Approve &amp; Save.</p>
+    <div class="cms-btn-row">
+      <form method="post" action="/draft/approve">
+        <button class="cms-btn cms-btn-accent" type="submit">Approve &amp; Save</button>
+      </form>
+      <form method="post" action="/draft/cancel">
+        <button class="cms-btn cms-btn-secondary" type="submit">Cancel</button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- AI Assistant -->
+  <div class="cms-section" id="cms-ai">
+    <div class="cms-section-head">
+      <h2 class="cms-section-title">Ask AI in Plain English</h2>
+      <span class="cms-chip">{{ ai_model }}</span>
+    </div>
+    <p class="cms-help-text">Direct edits use 0 AI tokens. AI is used only when you submit this box.</p>
+    <form class="cms-form" method="post" action="/ai/preview">
+      <div class="cms-field">
+        <span class="cms-label">Plain-English request</span>
+        <textarea class="cms-textarea" name="prompt" placeholder="Example: Change Friday hours to 09:00–16:00"></textarea>
+      </div>
+      <button class="cms-btn cms-btn-accent" type="submit">Preview AI Edit</button>
+    </form>
+  </div>
+
+  <!-- Section 1: Opening Hours -->
+  <div class="cms-section" id="cms-hours">
+    <div class="cms-section-head">
+      <h2 class="cms-section-title">1. Opening Hours</h2>
+      <span class="cms-chip">0 AI Tokens</span>
+    </div>
+    <form class="cms-form" method="post" action="/hours/preview">
+      <div class="cms-field">
+        <span class="cms-label">Card heading</span>
+        <input class="cms-input" type="text" name="title" value="{{ display_data.opening_hours.title }}" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Top info strip note</span>
+        <input class="cms-input" type="text" name="strip_note" value="{{ display_data.opening_hours.strip_note }}" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Availability notice</span>
+        <textarea class="cms-textarea" name="notice">{{ display_data.opening_hours.notice }}</textarea>
+      </div>
+      <button class="cms-btn" type="submit">Preview Hours Text</button>
+    </form>
+
+    <h3 class="cms-subheading">Schedule Rows</h3>
+    <ul class="cms-item-list">
+      {% for row in display_data.opening_hours.rows %}
+      <li class="cms-item-card">
+        <form class="cms-form" method="post" action="/hours/row/update/{{ row.id }}/preview">
+          <div class="cms-field">
+            <span class="cms-label">Day label</span>
+            <input class="cms-input" type="text" name="label" value="{{ row.label }}" />
+          </div>
+          <div class="cms-field">
+            <span class="cms-label">Hours (or Closed)</span>
+            <input class="cms-input" type="text" name="hours" value="{{ row.hours }}" />
+          </div>
+          <button class="cms-btn" type="submit">Preview Row Update</button>
+        </form>
+        <form method="post" action="/hours/row/delete/{{ row.id }}/preview">
+          <button class="cms-btn cms-btn-danger" type="submit">Preview Remove Row</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <h3 class="cms-subheading">Add Schedule Row</h3>
+    <form class="cms-form" method="post" action="/hours/row/add/preview">
+      <div class="cms-field">
+        <span class="cms-label">Day label</span>
+        <input class="cms-input" type="text" name="label" placeholder="Example: Saturday" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Hours</span>
+        <input class="cms-input" type="text" name="hours" placeholder="09:00–14:00 or Closed" />
+      </div>
+      <button class="cms-btn cms-btn-accent" type="submit">Preview Add Row</button>
+    </form>
+  </div>
+
+  <!-- Section 2: Team Cards -->
+  <div class="cms-section" id="cms-team">
+    <div class="cms-section-head">
+      <h2 class="cms-section-title">2. Team Cards ({{ display_data.team_cards | length }})</h2>
+      <span class="cms-chip">0 AI Tokens</span>
+    </div>
+    <p class="cms-help-text">Use an existing file path like images/team/name-surname.jpg or leave blank.</p>
+    <ul class="cms-item-list">
+      {% for member in display_data.team_cards %}
+      <li class="cms-item-card">
+        <div class="cms-thumb-row">
+          {% if member.image in valid_images %}
+          <img class="cms-thumb" src="/{{ member.image }}" alt="{{ member.name }}" />
+          {% else %}
+          <div class="cms-thumb-empty">No Photo</div>
+          {% endif %}
+          <div class="cms-thumb-info">
+            <h3 class="cms-card-name">{{ member.name }}</h3>
+            <span class="cms-card-role">{{ member.role }}</span>
+          </div>
+        </div>
+        <form class="cms-form" method="post" action="/team/update/{{ member.id }}/preview">
+          <div class="cms-field">
+            <span class="cms-label">Name</span>
+            <input class="cms-input" type="text" name="name" value="{{ member.name }}" />
+          </div>
+          <div class="cms-field">
+            <span class="cms-label">Role</span>
+            <input class="cms-input" type="text" name="role" value="{{ member.role }}" />
+          </div>
+          <div class="cms-field">
+            <span class="cms-label">Biography</span>
+            <textarea class="cms-textarea" name="bio">{{ member.bio }}</textarea>
+          </div>
+          <div class="cms-field">
+            <span class="cms-label">Languages</span>
+            <input class="cms-input" type="text" name="languages" value="{{ member.languages }}" />
+          </div>
+          <div class="cms-field">
+            <span class="cms-label">Extra languages (optional)</span>
+            <input class="cms-input" type="text" name="extra_languages" value="{{ member.extra_languages }}" />
+          </div>
+          <div class="cms-field">
+            <span class="cms-label">Photo path (images/team/)</span>
+            <input class="cms-input" type="text" name="image" value="{{ member.image }}" />
+          </div>
+          <button class="cms-btn" type="submit">Preview Member Update</button>
+        </form>
+        <form method="post" action="/team/delete/{{ member.id }}/preview">
+          <button class="cms-btn cms-btn-danger" type="submit">Preview Remove Member</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <h3 class="cms-subheading">Add Team Member</h3>
+    <form class="cms-form" method="post" action="/team/add/preview">
+      <div class="cms-field">
+        <span class="cms-label">Name</span>
+        <input class="cms-input" type="text" name="name" placeholder="Full name" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Role</span>
+        <input class="cms-input" type="text" name="role" placeholder="e.g. Pediatrics" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Biography</span>
+        <textarea class="cms-textarea" name="bio" placeholder="Short biography"></textarea>
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Languages</span>
+        <input class="cms-input" type="text" name="languages" placeholder="Languages: Kyrgyz · Russian" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Extra languages (optional)</span>
+        <input class="cms-input" type="text" name="extra_languages" placeholder="Also speaks ..." />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Photo path (optional)</span>
+        <input class="cms-input" type="text" name="image" placeholder="images/team/name-surname.jpg" />
+      </div>
+      <button class="cms-btn cms-btn-accent" type="submit">Preview Add Member</button>
+    </form>
+  </div>
+
+  <!-- Section 3: Services -->
+  <div class="cms-section" id="cms-services">
+    <div class="cms-section-head">
+      <h2 class="cms-section-title">3. Services ({{ display_data.services["items"] | length }})</h2>
+      <span class="cms-chip">0 AI Tokens</span>
+    </div>
+    <ul class="cms-item-list">
+      {% for item in display_data.services["items"] %}
+      <li class="cms-item-card">
+        <form class="cms-form" method="post" action="/services/update/{{ item.id }}/preview">
+          <div class="cms-field">
+            <span class="cms-label">Service title</span>
+            <input class="cms-input" type="text" name="title" value="{{ item.title }}" />
+          </div>
+          <div class="cms-field">
+            <span class="cms-label">Description</span>
+            <textarea class="cms-textarea" name="description">{{ item.description }}</textarea>
+          </div>
+          <div class="cms-field">
+            <span class="cms-label">Routing / specialist note (optional)</span>
+            <textarea class="cms-textarea" name="routing_note">{{ item.routing_note }}</textarea>
+          </div>
+          <button class="cms-btn" type="submit">Preview Service Update</button>
+        </form>
+        <form method="post" action="/services/delete/{{ item.id }}/preview">
+          <button class="cms-btn cms-btn-danger" type="submit">Preview Remove Service</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <h3 class="cms-subheading">Add Service</h3>
+    <form class="cms-form" method="post" action="/services/add/preview">
+      <div class="cms-field">
+        <span class="cms-label">Service title</span>
+        <input class="cms-input" type="text" name="title" placeholder="New service name" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Description</span>
+        <textarea class="cms-textarea" name="description" placeholder="Describe this service"></textarea>
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Routing / specialist note (optional)</span>
+        <textarea class="cms-textarea" name="routing_note" placeholder="How patients should book"></textarea>
+      </div>
+      <button class="cms-btn cms-btn-accent" type="submit">Preview Add Service</button>
+    </form>
+
+    <h3 class="cms-subheading">Care in Your Language Note</h3>
+    <form class="cms-form" method="post" action="/services/language/preview">
+      <div class="cms-field">
+        <span class="cms-label">Note title</span>
+        <input class="cms-input" type="text" name="language_note_title" value="{{ display_data.services.language_note_title }}" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Note text</span>
+        <textarea class="cms-textarea" name="language_note_text">{{ display_data.services.language_note_text }}</textarea>
+      </div>
+      <button class="cms-btn" type="submit">Preview Language Note</button>
+    </form>
+  </div>
+
+  <!-- Section 4: FAQ -->
+  <div class="cms-section" id="cms-faq">
+    <div class="cms-section-head">
+      <h2 class="cms-section-title">4. FAQ ({{ display_data.faq | length }})</h2>
+      <span class="cms-chip">0 AI Tokens</span>
+    </div>
+    <ul class="cms-item-list">
+      {% for item in display_data.faq %}
+      <li class="cms-item-card">
+        <form class="cms-form" method="post" action="/faq/update/{{ item.id }}/preview">
+          <div class="cms-field">
+            <span class="cms-label">Question</span>
+            <input class="cms-input" type="text" name="question" value="{{ item.question }}" />
+          </div>
+          <div class="cms-field">
+            <span class="cms-label">Answer</span>
+            <textarea class="cms-textarea" name="answer">{{ item.answer }}</textarea>
+          </div>
+          <button class="cms-btn" type="submit">Preview FAQ Update</button>
+        </form>
+        <form method="post" action="/faq/delete/{{ item.id }}/preview">
+          <button class="cms-btn cms-btn-danger" type="submit">Preview Remove FAQ</button>
+        </form>
+      </li>
+      {% endfor %}
+    </ul>
+
+    <h3 class="cms-subheading">Add FAQ Question</h3>
+    <form class="cms-form" method="post" action="/faq/add/preview">
+      <div class="cms-field">
+        <span class="cms-label">Question</span>
+        <input class="cms-input" type="text" name="question" placeholder="Enter question" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Answer</span>
+        <textarea class="cms-textarea" name="answer" placeholder="Enter answer"></textarea>
+      </div>
+      <button class="cms-btn cms-btn-accent" type="submit">Preview Add FAQ</button>
+    </form>
+  </div>
+
+  <!-- Section 5: Contact & Address -->
+  <div class="cms-section" id="cms-contact">
+    <div class="cms-section-head">
+      <h2 class="cms-section-title">5. Contact &amp; Address</h2>
+      <span class="cms-chip">0 AI Tokens</span>
+    </div>
+    <p class="cms-help-text">Updates Contact section, top info strip, and footer consistently.</p>
+    <form class="cms-form" method="post" action="/contact/preview">
+      <div class="cms-field">
+        <span class="cms-label">Clinic name</span>
+        <input class="cms-input" type="text" name="clinic_name" value="{{ display_data.contact_address.clinic_name }}" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Address</span>
+        <input class="cms-input" type="text" name="address" value="{{ display_data.contact_address.address }}" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Phone number</span>
+        <input class="cms-input" type="text" name="phone" value="{{ display_data.contact_address.phone }}" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">WhatsApp URL</span>
+        <input class="cms-input" type="text" name="whatsapp_url" value="{{ display_data.contact_address.whatsapp_url }}" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Email address</span>
+        <input class="cms-input" type="text" name="email" value="{{ display_data.contact_address.email }}" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Instagram handle</span>
+        <input class="cms-input" type="text" name="instagram_handle" value="{{ display_data.contact_address.instagram_handle }}" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Instagram URL</span>
+        <input class="cms-input" type="text" name="instagram_url" value="{{ display_data.contact_address.instagram_url }}" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Odoctor URL</span>
+        <input class="cms-input" type="text" name="odoctor_url" value="{{ display_data.contact_address.odoctor_url }}" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">Google Maps URL</span>
+        <input class="cms-input" type="text" name="maps_url" value="{{ display_data.contact_address.maps_url }}" />
+      </div>
+      <div class="cms-field">
+        <span class="cms-label">2GIS URL</span>
+        <input class="cms-input" type="text" name="twogis_url" value="{{ display_data.contact_address.twogis_url }}" />
+      </div>
+      <button class="cms-btn" type="submit">Preview Contact Update</button>
+    </form>
+  </div>
+</div>

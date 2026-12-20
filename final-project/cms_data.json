@@ -1,0 +1,189 @@
+{
+  "opening_hours": {
+    "title": "Doctor availability",
+    "notice": "Monday–Thursday, 9:00–17:00. Friday, 7:30–16:00. Closed weekends.",
+    "strip_note": "See weekly doctor schedule below",
+    "rows": [
+      {
+        "id": "mon-thu",
+        "label": "Monday–Thursday",
+        "hours": "06:00–17:00"
+      },
+      {
+        "id": "fri",
+        "label": "Friday",
+        "hours": "08:30–21:00"
+      },
+      {
+        "id": "sat-sun",
+        "label": "Saturday–Sunday",
+        "hours": "Closed"
+      }
+    ]
+  },
+  "team_cards": [
+    {
+      "name": "Mahabat Alieva",
+      "role": "Nurse / Director / Doula",
+      "bio": "Kyrgyz nurse, clinic director and doula. Helped start MercyMed’s mobile-clinic work with Jonathan over 10 years ago.",
+      "languages": "Languages: Kyrgyz · Russian",
+      "extra_languages": "",
+      "image": "images/team/mahabat-alieva.jpg",
+      "id": "mahabat"
+    },
+    {
+      "name": "Jonathan Williams",
+      "role": "Chief Doctor / Pediatrics",
+      "bio": "Care for children and their families.",
+      "languages": "Languages: Russian · English",
+      "extra_languages": "",
+      "image": "images/team/jonathan-williams.jpg",
+      "id": "jonathan"
+    },
+    {
+      "name": "Irina Pak",
+      "role": "Pediatrics / Family Medicine",
+      "bio": "Whole-family care across every stage.",
+      "languages": "Languages: Kyrgyz · Russian",
+      "extra_languages": "",
+      "image": "images/team/irina-pak.jpg",
+      "id": "irina"
+    },
+    {
+      "name": "Nasyikat Dononbaeva",
+      "role": "Internal Medicine / Pulmonology",
+      "bio": "Thoughtful care for lasting health.",
+      "languages": "Languages: Kyrgyz · Russian",
+      "extra_languages": "",
+      "image": "images/team/nasyikat-dononbaeva.jpg",
+      "id": "nasyikat"
+    },
+    {
+      "name": "Nabat Gasimova",
+      "role": "Pediatric / Intensivist",
+      "bio": "Calm, attentive pediatric expertise.",
+      "languages": "Languages: Kyrgyz · Russian",
+      "extra_languages": "",
+      "image": "images/team/nabat-gasimova.jpg",
+      "id": "nabat"
+    },
+    {
+      "name": "Nancy Yau",
+      "role": "Pediatrics",
+      "bio": "Helping young patients feel at ease.",
+      "languages": "Languages: English",
+      "extra_languages": "Also speaks Chinese",
+      "image": "images/team/nancy-yau.jpg",
+      "id": "nancy"
+    },
+    {
+      "name": "Lukas Meyer-Landholt",
+      "role": "Pediatrics / Oncology",
+      "bio": "International experience, close to home.",
+      "languages": "Languages: Russian · English",
+      "extra_languages": "Also speaks German · French",
+      "image": "images/team/lukas-meyer-landholt.jpg",
+      "id": "lukas"
+    },
+    {
+      "name": "Madison Smith",
+      "role": "Physical Therapist",
+      "bio": "Supporting movement and recovery.",
+      "languages": "Languages: English",
+      "extra_languages": "",
+      "image": "images/team/madison-smith.jpg",
+      "id": "madison"
+    },
+    {
+      "name": "Simbat Sadyrbaeva",
+      "role": "Gynecology",
+      "bio": "Respectful care for women's health.",
+      "languages": "Languages: Kyrgyz · Russian",
+      "extra_languages": "",
+      "image": "images/team/simbat-sadyrbaeva.jpg",
+      "id": "simbat"
+    },
+    {
+      "name": "Nargiza Islamova",
+      "role": "Ultrasound",
+      "bio": "Clear imaging for confident next steps.",
+      "languages": "Languages: Kyrgyz · Russian",
+      "extra_languages": "",
+      "image": "",
+      "id": "nargiza"
+    }
+  ],
+  "services": {
+    "items": [
+      {
+        "title": "Daily consultations",
+        "description": "Adult and pediatric consultations in one centre.",
+        "routing_note": "Choose a specialist to preselect them in your appointment request.",
+        "id": "daily-consultations"
+      },
+      {
+        "title": "Preventive check-ups",
+        "description": "Growth and development, vision screening, EKG, anemia and diabetes screening, and laboratory tests.",
+        "routing_note": "For growth and development checks, start with a pediatric consultation; for adult check-ups, choose family medicine or internal medicine. The team will advise which tests are right for you.",
+        "id": "preventive-checkups"
+      },
+      {
+        "title": "Additional services",
+        "description": "Ultrasound, EKG, vision testing, audiometry and birth preparation courses by a certified doula.",
+        "routing_note": "Additional services are not booked directly. First request a doctor consultation; the doctor will advise you and help arrange the appropriate service.",
+        "id": "additional-services"
+      }
+    ],
+    "language_note_title": "Care in your language",
+    "language_note_text": "Consultations and medical reports are available in Kyrgyz, Russian, English, Chinese, German and French."
+  },
+  "faq": [
+    {
+      "question": "Do I need to see a doctor before an ultrasound or laboratory test?",
+      "answer": "Yes. Ultrasound and other additional services are not booked directly. First request a doctor consultation; the doctor can advise you and help arrange the appropriate service. The team can also advise which laboratory tests are right for you.",
+      "id": "faq-1"
+    },
+    {
+      "question": "Can I receive treatment or medication at MercyMed?",
+      "answer": "MercyMed provides doctor consultations and treatment. The available information does not specify whether medication is dispensed at the clinic, so contact the team to ask about your needs.",
+      "id": "faq-2"
+    },
+    {
+      "question": "Which languages do the doctors speak?",
+      "answer": "Consultations and medical reports are available in Kyrgyz, Russian, English, Chinese, German and French.",
+      "id": "faq-3"
+    },
+    {
+      "question": "Do you provide consultations for both children and adults?",
+      "answer": "Yes. MercyMed provides pediatric and adult consultations at one centre.",
+      "id": "faq-4"
+    },
+    {
+      "question": "How do I request an appointment?",
+      "answer": "Complete the appointment request form on this website. WhatsApp will open with your prepared request. Sending a request does not confirm an appointment.",
+      "id": "faq-5"
+    },
+    {
+      "question": "Do you provide medical certificates and documents?",
+      "answer": "MercyMed lists medical documents and certificates for schools, flights, travel, employment and insurance. Contact the clinic to ask about the document you need.",
+      "id": "faq-6"
+    },
+    {
+      "question": "How can I contact the clinic?",
+      "answer": "Call or WhatsApp MercyMed at +996 770 231 813, or email medicalcenter@mercymed.kg.",
+      "id": "faq-7"
+    }
+  ],
+  "contact_address": {
+    "clinic_name": "MercyMed medical centre",
+    "address": "Tunguch microdistrict, near Ayu Grand, Bishkek.",
+    "phone": "+996 770 231 813",
+    "whatsapp_url": "https://wa.me/996770231813",
+    "email": "medicalcenter@mercymed.kg",
+    "instagram_handle": "@mercymed.kg",
+    "instagram_url": "https://www.instagram.com/mercymed.kg/",
+    "odoctor_url": "https://odoctor.kg/clinics/bishkek/mercymed",
+    "maps_url": "https://maps.app.goo.gl/g4cA853LitdBhtzN9",
+    "twogis_url": "https://2gis.kg/bishkek/firm/70000001080819179"
+  }
+}

@@ -1,0 +1,14 @@
+.venv/
+.env
+__pycache__/
+.DS_Store
+.idea/
+*.pyc
+
+# Private reference documents, not website assets
+images/*.pdf
+images/*.txt
+images/*.md
+
+# Ignore accidental typo file
+.gitignor
