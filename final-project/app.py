@@ -21,7 +21,7 @@ INDEX_FILE = os.path.join(BASE_DIR, "index.html")
 IMAGES_DIR = os.path.join(BASE_DIR, "images")
 TEAM_IMAGES_DIR = os.path.realpath(os.path.join(IMAGES_DIR, "team"))
 
-AI_MODEL = "gemini-2.5-flash"
+AI_MODEL = "gemini-3.8-flash"
 OFFLINE_MODE = "--offline" in sys.argv
 SUPABASE_TABLE = "cms_state"
 SUPABASE_ROW_ID = "mercymed"
@@ -850,7 +850,7 @@ def ai_is_available():
 
 
 def run_ai_request(user_prompt, current_data):
-    """Send a plain-English edit request to Antigravity SDK using gemini-2.5-flash."""
+    """Send a plain-English edit request to Antigravity SDK using AI_MODEL."""
     if OFFLINE_MODE:
         return None, "AI helper is disabled in --offline mode. Direct editing works normally with 0 AI tokens."
 

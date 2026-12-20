@@ -1,7 +1,7 @@
 # MercyMed Integrated Staff CMS
 
 Built with **only three core application source files**:
-- `app.py` — Flask server that reads `index.html` into memory, injects approved/pending CMS data, serves original assets read-only, validates all 5 sections, manages Preview / Approve & Save / Cancel, persists to **Supabase** (`public.cms_state`, row `id = 'mercymed'`) in online mode with local `cms_data.json` backup/offline mode, and supports optional plain-English AI edits via the Antigravity SDK (`gemini-2.5-flash`).
+- `app.py` — Flask server that reads `index.html` into memory, injects approved/pending CMS data, serves original assets read-only, validates all 5 sections, manages Preview / Approve & Save / Cancel, persists to **Supabase** (`public.cms_state`, row `id = 'mercymed'`) in online mode with local `cms_data.json` backup/offline mode, and supports optional plain-English AI edits via the Antigravity SDK (`gemini-3.8-flash`).
 - `cms.html` — Right-hand Staff CMS drawer template (native `<form method="post">`, zero JavaScript).
 - `cms.css` — Scoped Flexbox and Box Model styles for the side-by-side layout and CMS drawer (no CSS Grid, `position`, `outline`, or CSS variables).
 
@@ -22,7 +22,7 @@ cp .env.example .env
 Open `.env` and set your own values (never commit `.env` to Git):
 - `SUPABASE_URL` — Your Supabase project URL (`https://<project-id>.supabase.co`).
 - `SUPABASE_KEY` — Your Supabase **secret API key** (`sb_secret_...`, **not** a publishable key). Sent only in the `apikey` header by the Flask backend.
-- `GEMINI_API_KEY` — Optional, only needed for the `Ask AI in Plain English` box (`gemini-2.5-flash`).
+- `GEMINI_API_KEY` — Optional, only needed for the `Ask AI in Plain English` box (`gemini-3.8-flash`).
 - `PORT` — Optional, defaults to `8000`.
 
 ## 2. Install Dependencies
