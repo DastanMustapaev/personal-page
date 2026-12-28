@@ -399,7 +399,10 @@ def load_local_data_for_display():
     """Load local data for display, keeping invalid source files untouched."""
     data, _, error = read_validated_local_state()
     if error:
-        return default_data(), error
+        fallback, fallback_error = validate_full_state(default_data())
+        if fallback_error:
+            raise RuntimeError(f"Built-in CMS defaults are invalid: {fallback_error}")
+        return fallback, error
     return data, None
 
 
@@ -490,6 +493,7 @@ def working_data():
 
 def make_unique_id(label, existing_ids, fallback="item"):
     """Build a simple lowercase unique ID from a name or title."""
+    label = localized_text(label) if isinstance(label, dict) else label
     base_id = re.sub(r"[^a-z0-9]+", "-", (label or "").lower()).strip("-")[:40]
     if not base_id:
         base_id = fallback
@@ -499,6 +503,81 @@ def make_unique_id(label, existing_ids, fallback="item"):
         candidate = f"{base_id}-{counter}"
         counter += 1
     return candidate
+
+
+LANGUAGES = ("EN", "RU", "KG")
+
+
+def localized_text(value):
+    """Return the English value from a localized field or a legacy plain string."""
+    if isinstance(value, dict):
+        return str(value.get("EN") or "").strip()
+    return str(value or "").strip()
+
+
+def localized_values(value):
+    """Normalize legacy strings and localized maps to the three supported languages."""
+    if isinstance(value, dict):
+        values = {language: str(value.get(language) or "").strip() for language in LANGUAGES}
+        if value.get("__legacy_translation"):
+            values["__legacy_translation"] = True
+        return values
+    text = str(value or "").strip()
+    return {**{language: text for language in LANGUAGES}, "__legacy_translation": True}
+
+
+def localized_form_value(field_name):
+    """Read the three language-specific values submitted by a CMS form."""
+    return {
+        language: request.form.get(f"{field_name}_{language.lower()}", "")
+        for language in LANGUAGES
+    }
+
+
+def validate_localized(value, field_name, max_length):
+    values = localized_values(value)
+    if any(not values[language] for language in LANGUAGES):
+        return None, f"{field_name} is required in English, Russian, and Kyrgyz."
+    if any(len(values[language]) > max_length for language in LANGUAGES):
+        return None, f"{field_name} is too long."
+    return values, None
+
+
+def localized_html(value, fallback_keys=None, fallback_values=None):
+    values = localized_values(value)
+    parts = []
+    for language in LANGUAGES:
+        fallback_key = (fallback_keys or {}).get(language) if values.get("__legacy_translation") else None
+        translation_attr = f' data-i18n="{esc(fallback_key)}"' if fallback_key else ""
+        text = (fallback_values or {}).get(language, values[language]) if values.get("__legacy_translation") else values[language]
+        parts.append(
+            f'<span data-cms-language="{language}"{translation_attr}'
+            f'{" hidden" if language != "EN" else ""}>{esc(text)}</span>'
+        )
+    return "".join(parts)
+
+
+def translated_legacy_hours(text, language):
+    replacements = {
+        "RU": {
+            "Monday–Thursday": "Понедельник–четверг",
+            "Monday-Thursday": "Понедельник–четверг",
+            "Friday": "Пятница",
+            "Closed weekends": "В выходные закрыто",
+            "Closed weekend": "В выходные закрыто",
+        },
+        "KG": {
+            "Monday–Thursday": "Дүйшөмбү–бейшемби",
+            "Monday-Thursday": "Дүйшөмбү–бейшемби",
+            "Friday": "Жума",
+            "Closed weekends": "Дем алышта жабык",
+            "Closed weekend": "Дем алышта жабык",
+        },
+    }
+    translated = text
+    for source, target in replacements[language].items():
+        translated = translated.replace(source, target)
+    return translated
 
 
 # ---------------------------------------------------------------------------
@@ -542,19 +621,23 @@ def validate_times_in_text(text):
 
 def validate_opening_hours(title, notice, strip_note, rows):
     """Validate Opening Hours heading, notice, strip note, and schedule rows."""
-    title = (title or "").strip()
-    notice = (notice or "").strip()
-    strip_note = (strip_note or "").strip()
+    localized_fields = {}
+    for field_name, value, limit in (
+        ("Opening Hours heading", title, 100),
+        ("Availability notice", notice, 400),
+        ("Info strip note", strip_note, 200),
+    ):
+        cleaned, error = validate_localized(value, field_name, limit)
+        if error:
+            return None, error
+        localized_fields[field_name] = cleaned
 
-    if not title or not notice or not strip_note:
-        return None, "Opening Hours heading, notice, and info strip note cannot be empty."
-    if len(title) > 100 or len(notice) > 400 or len(strip_note) > 200:
-        return None, "Opening Hours text is too long."
-
-    for field_text in (title, notice, strip_note):
-        time_error = validate_times_in_text(field_text)
-        if time_error:
-            return None, time_error
+    for field_text in localized_fields.values():
+        for language in LANGUAGES:
+            text = field_text[language]
+            time_error = validate_times_in_text(text)
+            if time_error:
+                return None, time_error
 
     if not isinstance(rows, list):
         return None, "Opening Hours schedule rows must be a list."
@@ -564,15 +647,17 @@ def validate_opening_hours(title, notice, strip_note, rows):
     for row in rows:
         if not isinstance(row, dict):
             return None, "Invalid schedule row."
-        label = (row.get("label") or "").strip()
-        hours = (row.get("hours") or "").strip()
-        if not label or not hours:
-            return None, "Each schedule row needs both a day label and hours (or 'Closed')."
-        if len(label) > 80 or len(hours) > 80:
-            return None, "Schedule row label or hours text is too long."
-        time_error = validate_times_in_text(hours)
-        if time_error:
-            return None, f"Row '{label}': {time_error}"
+        label, error = validate_localized(row.get("label"), "Schedule row day label", 80)
+        if error:
+            return None, error
+        hours, error = validate_localized(row.get("hours"), "Schedule row hours", 80)
+        if error:
+            return None, error
+        for language in LANGUAGES:
+            text = hours[language]
+            time_error = validate_times_in_text(text)
+            if time_error:
+                return None, f"Row '{localized_text(label)}': {time_error}"
         row_id = str(row.get("id", "")).strip()
         if not row_id or row_id in seen_ids:
             row_id = make_unique_id(label, seen_ids, "row")
@@ -580,9 +665,9 @@ def validate_opening_hours(title, notice, strip_note, rows):
         clean_rows.append({"id": row_id, "label": label, "hours": hours})
 
     return {
-        "title": title,
-        "notice": notice,
-        "strip_note": strip_note,
+        "title": localized_fields["Opening Hours heading"],
+        "notice": localized_fields["Availability notice"],
+        "strip_note": localized_fields["Info strip note"],
         "rows": clean_rows,
     }, None
 
@@ -607,18 +692,25 @@ def team_image_exists(image_path):
 def validate_team_member(name, role, bio, languages, extra_languages, image):
     """Validate a single Team Card."""
     name = (name or "").strip()
-    role = (role or "").strip()
-    bio = (bio or "").strip()
-    languages = (languages or "").strip()
-    extra_languages = (extra_languages or "").strip()
     image = (image or "").strip()
+    localized_fields = {}
+    for field_name, value, limit, required in (
+        ("role", role, 120, True),
+        ("bio", bio, 500, True),
+        ("languages", languages, 120, True),
+        ("extra_languages", extra_languages, 120, False),
+    ):
+        values = localized_values(value)
+        if required and any(not values[language] for language in LANGUAGES):
+            return None, f"Team Card {field_name.replace('_', ' ')} is required in English, Russian, and Kyrgyz."
+        if any(len(values[language]) > limit for language in LANGUAGES):
+            return None, "One of the Team Card text fields is too long."
+        localized_fields[field_name] = values
 
-    if not name or not role or not bio or not languages:
-        return None, "Team Card name, role, bio, and languages are required."
-    if len(name) > 100 or len(role) > 120 or len(languages) > 120 or len(extra_languages) > 120:
+    if not name:
+        return None, "Team Card name is required."
+    if len(name) > 100:
         return None, "One of the short Team Card fields is too long."
-    if len(bio) > 500:
-        return None, "Team Card bio must be 500 characters or fewer."
     if image:
         if ".." in image or "\\" in image or not image.startswith("images/team/") or "images/images/" in image:
             return None, (
@@ -633,30 +725,27 @@ def validate_team_member(name, role, bio, languages, extra_languages, image):
 
     return {
         "name": name,
-        "role": role,
-        "bio": bio,
-        "languages": languages,
-        "extra_languages": extra_languages,
+        **localized_fields,
         "image": image,
     }, None
 
 
 def validate_service_item(title, description, routing_note):
     """Validate a single service entry."""
-    title = (title or "").strip()
-    description = (description or "").strip()
-    routing_note = (routing_note or "").strip()
+    localized_fields = {}
+    for field_name, value, limit, required in (
+        ("title", title, 120, True),
+        ("description", description, 600, True),
+        ("routing_note", routing_note, 600, False),
+    ):
+        values = localized_values(value)
+        if required and any(not values[language] for language in LANGUAGES):
+            return None, f"Service {field_name} is required in English, Russian, and Kyrgyz."
+        if any(len(values[language]) > limit for language in LANGUAGES):
+            return None, "Service text is too long."
+        localized_fields[field_name] = values
 
-    if not title or not description:
-        return None, "Service title and description cannot be empty."
-    if len(title) > 120 or len(description) > 600 or len(routing_note) > 600:
-        return None, "Service text is too long."
-
-    return {
-        "title": title,
-        "description": description,
-        "routing_note": routing_note,
-    }, None
+    return localized_fields, None
 
 
 def validate_services(services_dict):
@@ -664,12 +753,16 @@ def validate_services(services_dict):
     if not isinstance(services_dict, dict) or not isinstance(services_dict.get("items"), list):
         return None, "Services data is invalid."
 
-    lang_title = (services_dict.get("language_note_title") or "").strip()
-    lang_text = (services_dict.get("language_note_text") or "").strip()
-    if not lang_title or not lang_text:
-        return None, "Care in Your Language title and text cannot be empty."
-    if len(lang_title) > 120 or len(lang_text) > 500:
-        return None, "Care in Your Language text is too long."
+    lang_title, error = validate_localized(
+        services_dict.get("language_note_title"), "Care in Your Language title", 120
+    )
+    if error:
+        return None, error
+    lang_text, error = validate_localized(
+        services_dict.get("language_note_text"), "Care in Your Language text", 500
+    )
+    if error:
+        return None, error
 
     clean_items = []
     seen_ids = set()
@@ -697,14 +790,12 @@ def validate_services(services_dict):
 
 def validate_faq_item(question, answer):
     """Validate a single FAQ question and answer."""
-    question = (question or "").strip()
-    answer = (answer or "").strip()
-
-    if not question or not answer:
-        return None, "FAQ question and answer cannot be empty."
-    if len(question) > 300 or len(answer) > 1000:
-        return None, "FAQ question or answer is too long."
-
+    question, error = validate_localized(question, "FAQ question", 300)
+    if error:
+        return None, error
+    answer, error = validate_localized(answer, "FAQ answer", 1000)
+    if error:
+        return None, error
     return {"question": question, "answer": answer}, None
 
 
@@ -742,9 +833,12 @@ def validate_contact(contact_dict):
         return None, "Contact data is invalid."
 
     fields = {}
+    for key in ("clinic_name", "address"):
+        values, error = validate_localized(contact_dict.get(key), key.replace("_", " "), 300)
+        if error:
+            return None, f"Contact field error: {error}"
+        fields[key] = values
     for key in (
-        "clinic_name",
-        "address",
         "phone",
         "whatsapp_url",
         "email",
@@ -867,6 +961,8 @@ def run_ai_request(user_prompt, current_data):
         "You are a safe JSON editor for the MercyMed Staff CMS. "
         "Return ONLY valid JSON containing the keys 'opening_hours', 'team_cards', 'services', "
         "'faq', 'contact_address', and 'summary'. Preserve all sections you were not asked to change. "
+        "Translatable text fields are objects with EN, RU, and KG values. When editing public-facing text, "
+        "provide the change in all three languages and preserve all other language values. "
         "Do not invent image files or fake times. Do not write prose outside the JSON."
     )
     prompt = (
@@ -922,7 +1018,24 @@ def esc(value):
 
 def build_team_grid_html(team_cards):
     parts = ['<div class="team-grid">']
+    translation_fields = {
+        "mahabat": {"role": "m1Role", "bio": "m1Bio", "languages": "m1Languages"},
+        "jonathan": {"role": "m2Role", "bio": "m2Bio", "languages": "m2Languages"},
+        "irina": {"role": "m3Role", "bio": "m3Bio", "languages": "m3Languages"},
+        "nasyikat": {"role": "m4Role", "bio": "m4Bio", "languages": "m4Languages"},
+        "nabat": {"role": "m5Role", "bio": "m5Bio", "languages": "m5Languages"},
+        "nancy": {"role": "m6Role", "bio": "m6Bio", "languages": "m6Languages", "extra_languages": "m6ExtraLanguages"},
+        "lukas": {"role": "m7Role", "bio": "m7Bio", "languages": "m7Languages", "extra_languages": "m7ExtraLanguages"},
+        "madison": {"role": "m8Role", "bio": "m8Bio", "languages": "m8Languages"},
+        "simbat": {"role": "m9Role", "bio": "m9Bio", "languages": "m9Languages"},
+        "nargiza": {"role": "m10Role", "bio": "m10Bio", "languages": "m10Languages"},
+    }
     for member in team_cards:
+        member_translations = translation_fields.get(member["id"], {})
+        fallback = lambda field: {
+            language: f'team.{member_translations[field]}'
+            for language in ("RU", "KG")
+        } if field in member_translations else None
         anchor_attr = ""
         if member["id"] in ("mahabat", "madison", "nargiza"):
             anchor_attr = f' id="team-{esc(member["id"])}"'
@@ -935,18 +1048,21 @@ def build_team_grid_html(team_cards):
 
         extra_html = ""
         if member.get("extra_languages"):
-            extra_html = f'<small class="team-extra-languages">{esc(member["extra_languages"])}</small>'
+            extra_html = (
+                f'<small class="team-extra-languages">'
+                f'{localized_html(member["extra_languages"], fallback("extra_languages"))}</small>'
+            )
 
         parts.append(
             f'<article class="team-card"{anchor_attr}>'
             f'{portrait_html}'
             f'<div class="team-card-info">'
             f'<h3>{esc(member["name"])}</h3>'
-            f'<p>{esc(member["role"])}</p>'
-            f'<small class="team-bio">{esc(member["bio"])}</small>'
-            f'<small class="team-languages">{esc(member["languages"])}</small>'
+            f'<p>{localized_html(member["role"], fallback("role"))}</p>'
+            f'<small class="team-bio">{localized_html(member["bio"], fallback("bio"))}</small>'
+            f'<small class="team-languages">{localized_html(member["languages"], fallback("languages"))}</small>'
             f'{extra_html}'
-            f'<a class="team-booking-link" href="#appointment" data-booking-doctor="{esc(member["id"])}">Request appointment</a>'
+            f'<a class="team-booking-link" href="#appointment" data-booking-doctor="{esc(member["id"])}" data-i18n="form.requestDoctor">Request appointment</a>'
             f'</div></article>'
         )
     parts.append("</div>")
@@ -955,15 +1071,37 @@ def build_team_grid_html(team_cards):
 
 def build_services_list_html(items):
     parts = ['<div class="services-list">']
+    translation_fields = {
+        "daily-consultations": {
+            "title": "services.daily", "description": "services.dailyText", "routing_note": "services.specialists"
+        },
+        "preventive-checkups": {
+            "title": "services.preventive",
+            "description": "services.preventiveText",
+            "routing_note": "services.preventiveSpecialists",
+        },
+        "additional-services": {
+            "title": "services.additional",
+            "description": "services.additionalText",
+            "routing_note": "services.additionalRouting",
+        },
+    }
     for idx, item in enumerate(items, start=1):
         number = f"{idx:02d}"
+        fallback = {
+            field: {language: key for language in ("RU", "KG")}
+            for field, key in translation_fields.get(item["id"], {}).items()
+        }
         routing_html = ""
         if item.get("routing_note"):
-            routing_html = f'<p class="service-specialists-label">{esc(item["routing_note"])}</p>'
+            routing_html = (
+                f'<p class="service-specialists-label">'
+                f'{localized_html(item["routing_note"], fallback.get("routing_note"))}</p>'
+            )
         parts.append(
             f'<details>'
-            f'<summary><span>{number}</span><strong>{esc(item["title"])}</strong><span class="plus" aria-hidden="true">+</span></summary>'
-            f'<div class="details-content"><p>{esc(item["description"])}</p>{routing_html}</div>'
+            f'<summary><span>{number}</span><strong>{localized_html(item["title"], fallback.get("title"))}</strong><span class="plus" aria-hidden="true">+</span></summary>'
+            f'<div class="details-content"><p>{localized_html(item["description"], fallback.get("description"))}</p>{routing_html}</div>'
             f'</details>'
         )
     parts.append("</div>")
@@ -973,10 +1111,13 @@ def build_services_list_html(items):
 def build_faq_list_html(faq_items):
     parts = ['<div class="faq-list">']
     for item in faq_items:
+        number = item["id"].removeprefix("faq-")
+        question_fallback = {language: f"faq.q{number}" for language in ("RU", "KG")}
+        answer_fallback = {language: f"faq.a{number}" for language in ("RU", "KG")}
         parts.append(
             f'<details>'
-            f'<summary><span>{esc(item["question"])}</span><span class="faq-toggle" aria-hidden="true">+</span></summary>'
-            f'<div class="faq-answer"><p>{esc(item["answer"])}</p></div>'
+            f'<summary><span>{localized_html(item["question"], question_fallback)}</span><span class="faq-toggle" aria-hidden="true">+</span></summary>'
+            f'<div class="faq-answer"><p>{localized_html(item["answer"], answer_fallback)}</p></div>'
             f'</details>'
         )
     parts.append("</div>")
@@ -986,11 +1127,27 @@ def build_faq_list_html(faq_items):
 def build_hours_rows_html(rows):
     if not rows:
         return ""
-    items = [
-        f'<li class="cms-hours-row"><span class="cms-hours-day">{esc(row["label"])}</span>'
-        f'<span class="cms-hours-time">{esc(row["hours"])}</span></li>'
-        for row in rows
-    ]
+    fallback_labels = {
+        "mon-thu": "hours.rowMonday",
+        "fri": "hours.rowFriday",
+        "sat-sun": "hours.rowWeekend",
+    }
+    items = []
+    for row in rows:
+        label_fallback = {
+            language: fallback_labels[row["id"]]
+            for language in ("RU", "KG")
+        } if row["id"] in fallback_labels else None
+        hours_fallback = (
+            {language: "hours.closed" for language in ("RU", "KG")}
+            if localized_text(row["hours"]).lower() == "closed"
+            else None
+        )
+        items.append(
+            f'<li class="cms-hours-row"><span class="cms-hours-day">'
+            f'{localized_html(row["label"], label_fallback)}</span>'
+            f'<span class="cms-hours-time">{localized_html(row["hours"], hours_fallback)}</span></li>'
+        )
     return '<ul class="cms-hours-rows">' + "".join(items) + "</ul>"
 
 
@@ -1012,14 +1169,17 @@ def apply_data_to_index_html(raw_html, data):
     # 2. Clinic info strip: Address, Opening Hours, Phone/WhatsApp (remove data-i18n).
     page = re.sub(
         r'<p data-i18n="info\.addressValue">.*?</p>',
-        lambda _: f"<p>{esc(contact['address'])}</p>",
+        lambda _: (
+            f'<p>{localized_html(contact["address"], {language: "info.addressValue" for language in ("RU", "KG")})}</p>'
+        ),
         page,
         count=1,
         flags=re.DOTALL,
     )
     page = re.sub(
         r'<h3 data-i18n="info\.openingHours">.*?</h3>\s*<p data-i18n="info\.availabilityNote">.*?</p>',
-        lambda _: f"<h3>{esc(hours['title'])}</h3><p>{esc(hours['strip_note'])}</p>",
+        lambda _: f'<h3>{localized_html(hours["title"], {language: "info.openingHours" for language in ("RU", "KG")})}</h3>'
+        f'<p>{localized_html(hours["strip_note"], {language: "hours.stripNote" for language in ("RU", "KG")})}</p>',
         page,
         count=1,
         flags=re.DOTALL,
@@ -1028,8 +1188,8 @@ def apply_data_to_index_html(raw_html, data):
         r'<p class="clinic-info-contacts">.*?</p>',
         lambda _: (
             f'<p class="clinic-info-contacts">'
-            f'<a href="tel:{esc(phone_digits)}">Call {esc(contact["phone"])}</a>'
-            f'<a href="{esc(contact["whatsapp_url"])}" target="_blank" rel="noopener">WhatsApp</a>'
+            f'<a href="tel:{esc(phone_digits)}"><span data-i18n="info.call">Call</span> {esc(contact["phone"])}</a>'
+            f'<a href="{esc(contact["whatsapp_url"])}" target="_blank" rel="noopener" data-i18n="info.whatsapp">WhatsApp</a>'
             f"</p>"
         ),
         page,
@@ -1043,8 +1203,8 @@ def apply_data_to_index_html(raw_html, data):
         lambda _: (
             build_services_list_html(services["items"])
             + '\n          <div class="language-note"><span class="globe" aria-hidden="true">◎</span><div>'
-            + f'<strong>{esc(services["language_note_title"])}</strong>'
-            + f'<p>{esc(services["language_note_text"])}</p>'
+            + f'<strong>{localized_html(services["language_note_title"], {language: "language.title" for language in ("RU", "KG")})}</strong>'
+            + f'<p>{localized_html(services["language_note_text"], {language: "language.text" for language in ("RU", "KG")})}</p>'
             + "</div></div>"
         ),
         page,
@@ -1073,14 +1233,19 @@ def apply_data_to_index_html(raw_html, data):
     # 6. Contact & Address section (remove data-i18n on managed values).
     page = re.sub(
         r'<p data-i18n="contact\.clinic">.*?</p>',
-        lambda _: f"<p>{esc(contact['clinic_name'])}</p>",
+        lambda _: (
+            f'<p>{localized_html(contact["clinic_name"], {language: "contact.clinic" for language in ("RU", "KG")})}</p>'
+        ),
         page,
         count=1,
         flags=re.DOTALL,
     )
     page = re.sub(
         r'<p data-i18n="contact\.location">.*?</p>',
-        lambda _: f"<p>{esc(contact['address'])}<br /><small>Approximate location</small></p>",
+        lambda _: (
+            f'<p>{localized_html(contact["address"], {language: "contact.addressOnly" for language in ("RU", "KG")})}'
+            '<br /><small data-i18n="contact.locationNote">Approximate location</small></p>'
+        ),
         page,
         count=1,
         flags=re.DOTALL,
@@ -1134,8 +1299,8 @@ def apply_data_to_index_html(raw_html, data):
         r'<div class="map-links">.*?</div>',
         lambda _: (
             '<div class="map-links">'
-            f'<a class="map-link" href="{esc(contact["maps_url"])}" target="_blank" rel="noopener"><span>Open Google Maps ↗</span></a>'
-            f'<a class="map-link" href="{esc(contact["twogis_url"])}" target="_blank" rel="noopener"><span>Open 2GIS ↗</span></a>'
+            f'<a class="map-link" href="{esc(contact["maps_url"])}" target="_blank" rel="noopener"><span data-i18n="contact.openGoogle">Open Google Maps ↗</span></a>'
+            f'<a class="map-link" href="{esc(contact["twogis_url"])}" target="_blank" rel="noopener"><span data-i18n="contact.open2gis">Open 2GIS ↗</span></a>'
             "</div>"
         ),
         page,
@@ -1146,7 +1311,7 @@ def apply_data_to_index_html(raw_html, data):
     # 7. Opening Hours card inside #contact (remove data-i18n).
     page = re.sub(
         r'<h3 id="opening-hours-title" data-i18n="info\.openingHours">.*?</h3>',
-        lambda _: f'<h3 id="opening-hours-title">{esc(hours["title"])}</h3>',
+        lambda _: f'<h3 id="opening-hours-title">{localized_html(hours["title"], {language: "info.openingHours" for language in ("RU", "KG")})}</h3>',
         page,
         count=1,
         flags=re.DOTALL,
@@ -1154,7 +1319,7 @@ def apply_data_to_index_html(raw_html, data):
     page = re.sub(
         r'<p class="opening-hours-notice" data-i18n="info\.availabilityNote">.*?</p>',
         lambda _: build_hours_rows_html(hours.get("rows", []))
-        + f'<p class="opening-hours-notice">{esc(hours["notice"])}</p>',
+        + f'<p class="opening-hours-notice">{localized_html(hours["notice"], fallback_values={language: translated_legacy_hours(hours["notice"][language], language) for language in ("RU", "KG")})}</p>',
         page,
         count=1,
         flags=re.DOTALL,
@@ -1245,6 +1410,7 @@ def render_site(drawer_open=False, show_closed_bar=False):
         ai_model=AI_MODEL,
         message=shown_message,
         message_type=shown_type,
+        languages={"EN": "English", "RU": "Russian", "KG": "Kyrgyz"},
     )
 
     # Wrap original <body> content + CMS drawer side-by-side using Flexbox.
@@ -1319,9 +1485,9 @@ def serve_images(filename):
 def preview_hours():
     draft = working_data()
     cleaned, error = validate_opening_hours(
-        request.form.get("title"),
-        request.form.get("notice"),
-        request.form.get("strip_note"),
+        localized_form_value("title"),
+        localized_form_value("notice"),
+        localized_form_value("strip_note"),
         draft["opening_hours"].get("rows", []),
     )
     if error:
@@ -1338,7 +1504,11 @@ def preview_hours():
 def preview_hours_row_add():
     draft = working_data()
     rows = list(draft["opening_hours"].get("rows", []))
-    rows.append({"id": "", "label": request.form.get("label"), "hours": request.form.get("hours")})
+    rows.append({
+        "id": "",
+        "label": localized_form_value("label"),
+        "hours": localized_form_value("hours"),
+    })
     cleaned, error = validate_opening_hours(
         draft["opening_hours"]["title"],
         draft["opening_hours"]["notice"],
@@ -1350,7 +1520,7 @@ def preview_hours_row_add():
         return redirect("/cms.html#cms-hours")
 
     draft["opening_hours"] = cleaned
-    set_pending_draft(draft, f"Added schedule row: {rows[-1]['label']}.")
+    set_pending_draft(draft, f"Added schedule row: {localized_text(rows[-1]['label'])}.")
     set_message("Preview ready for new schedule row (0 AI tokens used).", "info")
     return redirect("/cms.html#cms-hours")
 
@@ -1362,8 +1532,8 @@ def preview_hours_row_update(row_id):
     found = False
     for row in rows:
         if row["id"] == row_id:
-            row["label"] = request.form.get("label")
-            row["hours"] = request.form.get("hours")
+            row["label"] = localized_form_value("label")
+            row["hours"] = localized_form_value("hours")
             found = True
             break
     if not found:
@@ -1381,7 +1551,7 @@ def preview_hours_row_update(row_id):
         return redirect("/cms.html#cms-hours")
 
     draft["opening_hours"] = cleaned
-    set_pending_draft(draft, f"Updated schedule row: {request.form.get('label', '').strip()}.")
+    set_pending_draft(draft, f"Updated schedule row: {localized_text(localized_form_value('label'))}.")
     set_message("Preview ready for schedule row update (0 AI tokens used).", "info")
     return redirect("/cms.html#cms-hours")
 
@@ -1393,7 +1563,7 @@ def preview_hours_row_delete(row_id):
     kept = []
     for row in draft["opening_hours"].get("rows", []):
         if row["id"] == row_id:
-            removed_label = row["label"]
+            removed_label = localized_text(row["label"])
         else:
             kept.append(row)
     if not removed_label:
@@ -1414,10 +1584,10 @@ def preview_hours_row_delete(row_id):
 def preview_team_add():
     cleaned, error = validate_team_member(
         request.form.get("name"),
-        request.form.get("role"),
-        request.form.get("bio"),
-        request.form.get("languages"),
-        request.form.get("extra_languages"),
+        localized_form_value("role"),
+        localized_form_value("bio"),
+        localized_form_value("languages"),
+        localized_form_value("extra_languages"),
         request.form.get("image"),
     )
     if error:
@@ -1437,10 +1607,10 @@ def preview_team_add():
 def preview_team_update(member_id):
     cleaned, error = validate_team_member(
         request.form.get("name"),
-        request.form.get("role"),
-        request.form.get("bio"),
-        request.form.get("languages"),
-        request.form.get("extra_languages"),
+        localized_form_value("role"),
+        localized_form_value("bio"),
+        localized_form_value("languages"),
+        localized_form_value("extra_languages"),
         request.form.get("image"),
     )
     if error:
@@ -1491,9 +1661,9 @@ def preview_team_delete(member_id):
 @app.route("/services/add/preview", methods=["POST"])
 def preview_service_add():
     cleaned, error = validate_service_item(
-        request.form.get("title"),
-        request.form.get("description"),
-        request.form.get("routing_note"),
+        localized_form_value("title"),
+        localized_form_value("description"),
+        localized_form_value("routing_note"),
     )
     if error:
         set_message(error, "error")
@@ -1503,7 +1673,7 @@ def preview_service_add():
     existing_ids = {item["id"] for item in draft["services"]["items"]}
     cleaned["id"] = make_unique_id(cleaned["title"], existing_ids, "service")
     draft["services"]["items"].append(cleaned)
-    set_pending_draft(draft, f"Added service: {cleaned['title']}.")
+    set_pending_draft(draft, f"Added service: {localized_text(cleaned['title'])}.")
     set_message("Preview ready for new service (0 AI tokens used).", "info")
     return redirect("/cms.html#cms-services")
 
@@ -1511,9 +1681,9 @@ def preview_service_add():
 @app.route("/services/update/<service_id>/preview", methods=["POST"])
 def preview_service_update(service_id):
     cleaned, error = validate_service_item(
-        request.form.get("title"),
-        request.form.get("description"),
-        request.form.get("routing_note"),
+        localized_form_value("title"),
+        localized_form_value("description"),
+        localized_form_value("routing_note"),
     )
     if error:
         set_message(error, "error")
@@ -1531,7 +1701,7 @@ def preview_service_update(service_id):
         set_message("Could not find that service.", "error")
         return redirect("/cms.html#cms-services")
 
-    set_pending_draft(draft, f"Updated service: {cleaned['title']}.")
+    set_pending_draft(draft, f"Updated service: {localized_text(cleaned['title'])}.")
     set_message("Preview ready for service update (0 AI tokens used).", "info")
     return redirect("/cms.html#cms-services")
 
@@ -1543,7 +1713,7 @@ def preview_service_delete(service_id):
     kept = []
     for item in draft["services"]["items"]:
         if item["id"] == service_id:
-            removed_title = item["title"]
+            removed_title = localized_text(item["title"])
         else:
             kept.append(item)
     if not removed_title:
@@ -1560,8 +1730,8 @@ def preview_service_delete(service_id):
 def preview_services_language():
     draft = working_data()
     updated = dict(draft["services"])
-    updated["language_note_title"] = request.form.get("language_note_title")
-    updated["language_note_text"] = request.form.get("language_note_text")
+    updated["language_note_title"] = localized_form_value("language_note_title")
+    updated["language_note_text"] = localized_form_value("language_note_text")
     cleaned, error = validate_services(updated)
     if error:
         set_message(error, "error")
@@ -1580,8 +1750,8 @@ def preview_services_language():
 @app.route("/faq/add/preview", methods=["POST"])
 def preview_faq_add():
     cleaned, error = validate_faq_item(
-        request.form.get("question"),
-        request.form.get("answer"),
+        localized_form_value("question"),
+        localized_form_value("answer"),
     )
     if error:
         set_message(error, "error")
@@ -1591,7 +1761,7 @@ def preview_faq_add():
     existing_ids = {item["id"] for item in draft["faq"]}
     cleaned["id"] = make_unique_id(cleaned["question"], existing_ids, "faq")
     draft["faq"].append(cleaned)
-    set_pending_draft(draft, f"Added FAQ: {cleaned['question'][:60]}.")
+    set_pending_draft(draft, f"Added FAQ: {localized_text(cleaned['question'])[:60]}.")
     set_message("Preview ready for new FAQ (0 AI tokens used).", "info")
     return redirect("/cms.html#cms-faq")
 
@@ -1599,8 +1769,8 @@ def preview_faq_add():
 @app.route("/faq/update/<faq_id>/preview", methods=["POST"])
 def preview_faq_update(faq_id):
     cleaned, error = validate_faq_item(
-        request.form.get("question"),
-        request.form.get("answer"),
+        localized_form_value("question"),
+        localized_form_value("answer"),
     )
     if error:
         set_message(error, "error")
@@ -1618,7 +1788,7 @@ def preview_faq_update(faq_id):
         set_message("Could not find that FAQ item.", "error")
         return redirect("/cms.html#cms-faq")
 
-    set_pending_draft(draft, f"Updated FAQ: {cleaned['question'][:60]}.")
+    set_pending_draft(draft, f"Updated FAQ: {localized_text(cleaned['question'])[:60]}.")
     set_message("Preview ready for FAQ update (0 AI tokens used).", "info")
     return redirect("/cms.html#cms-faq")
 
@@ -1630,7 +1800,7 @@ def preview_faq_delete(faq_id):
     kept = []
     for item in draft["faq"]:
         if item["id"] == faq_id:
-            removed_q = item["question"]
+            removed_q = localized_text(item["question"])
         else:
             kept.append(item)
     if not removed_q:
@@ -1650,8 +1820,8 @@ def preview_faq_delete(faq_id):
 @app.route("/contact/preview", methods=["POST"])
 def preview_contact():
     raw_contact = {
-        "clinic_name": request.form.get("clinic_name"),
-        "address": request.form.get("address"),
+        "clinic_name": localized_form_value("clinic_name"),
+        "address": localized_form_value("address"),
         "phone": request.form.get("phone"),
         "whatsapp_url": request.form.get("whatsapp_url"),
         "email": request.form.get("email"),

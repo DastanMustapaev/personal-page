@@ -1,3 +1,19 @@
+{% macro localized_field(label, name, value, textarea=false, placeholder="") -%}
+<fieldset class="cms-localized-field">
+  <legend class="cms-label">{{ label }}</legend>
+  {% for language, language_name in languages.items() %}
+  <div class="cms-field">
+    <label class="cms-label" for="{{ name }}-{{ language|lower }}">{{ language_name }}</label>
+    {% if textarea %}
+    <textarea class="cms-textarea" id="{{ name }}-{{ language|lower }}" name="{{ name }}_{{ language|lower }}" placeholder="{{ placeholder }}">{{ value[language] }}</textarea>
+    {% else %}
+    <input class="cms-input" id="{{ name }}-{{ language|lower }}" type="text" name="{{ name }}_{{ language|lower }}" value="{{ value[language] }}" placeholder="{{ placeholder }}" />
+    {% endif %}
+  </div>
+  {% endfor %}
+</fieldset>
+{%- endmacro %}
+
 <div class="cms-drawer">
   <div class="cms-drawer-header">
     <div class="cms-brand-row">
@@ -19,6 +35,7 @@
     <a class="cms-nav-pill" href="#cms-faq">FAQ</a>
     <a class="cms-nav-pill" href="#cms-contact">Contact</a>
   </div>
+  <p class="cms-help-text">Enter editable website text in English, Russian, and Kyrgyz. Contact numbers and links are shared across languages.</p>
 
   {% if message %}
   <div class="cms-alert {% if message_type == 'error' %}cms-alert-error{% endif %}">
@@ -65,18 +82,9 @@
       <span class="cms-chip">0 AI Tokens</span>
     </div>
     <form class="cms-form" method="post" action="/hours/preview">
-      <div class="cms-field">
-        <span class="cms-label">Card heading</span>
-        <input class="cms-input" type="text" name="title" value="{{ display_data.opening_hours.title }}" />
-      </div>
-      <div class="cms-field">
-        <span class="cms-label">Top info strip note</span>
-        <input class="cms-input" type="text" name="strip_note" value="{{ display_data.opening_hours.strip_note }}" />
-      </div>
-      <div class="cms-field">
-        <span class="cms-label">Availability notice</span>
-        <textarea class="cms-textarea" name="notice">{{ display_data.opening_hours.notice }}</textarea>
-      </div>
+      {{ localized_field("Card heading", "title", display_data.opening_hours.title) }}
+      {{ localized_field("Top info strip note", "strip_note", display_data.opening_hours.strip_note) }}
+      {{ localized_field("Availability notice", "notice", display_data.opening_hours.notice, true) }}
       <button class="cms-btn" type="submit">Preview Hours Text</button>
     </form>
 
@@ -85,14 +93,8 @@
       {% for row in display_data.opening_hours.rows %}
       <li class="cms-item-card">
         <form class="cms-form" method="post" action="/hours/row/update/{{ row.id }}/preview">
-          <div class="cms-field">
-            <span class="cms-label">Day label</span>
-            <input class="cms-input" type="text" name="label" value="{{ row.label }}" />
-          </div>
-          <div class="cms-field">
-            <span class="cms-label">Hours (or Closed)</span>
-            <input class="cms-input" type="text" name="hours" value="{{ row.hours }}" />
-          </div>
+          {{ localized_field("Day label", "label", row.label) }}
+          {{ localized_field("Hours (or Closed)", "hours", row.hours) }}
           <button class="cms-btn" type="submit">Preview Row Update</button>
         </form>
         <form method="post" action="/hours/row/delete/{{ row.id }}/preview">
@@ -104,14 +106,8 @@
 
     <h3 class="cms-subheading">Add Schedule Row</h3>
     <form class="cms-form" method="post" action="/hours/row/add/preview">
-      <div class="cms-field">
-        <span class="cms-label">Day label</span>
-        <input class="cms-input" type="text" name="label" placeholder="Example: Saturday" />
-      </div>
-      <div class="cms-field">
-        <span class="cms-label">Hours</span>
-        <input class="cms-input" type="text" name="hours" placeholder="09:00–14:00 or Closed" />
-      </div>
+      {{ localized_field("Day label", "label", {"EN": "", "RU": "", "KG": ""}, false, "Example: Saturday / Суббота / Ишемби") }}
+      {{ localized_field("Hours", "hours", {"EN": "", "RU": "", "KG": ""}, false, "09:00–14:00 or Closed / Закрыто / Жабык") }}
       <button class="cms-btn cms-btn-accent" type="submit">Preview Add Row</button>
     </form>
   </div>
@@ -134,7 +130,7 @@
           {% endif %}
           <div class="cms-thumb-info">
             <h3 class="cms-card-name">{{ member.name }}</h3>
-            <span class="cms-card-role">{{ member.role }}</span>
+            <span class="cms-card-role">{{ member.role.EN }}</span>
           </div>
         </div>
         <form class="cms-form" method="post" action="/team/update/{{ member.id }}/preview">
@@ -142,22 +138,10 @@
             <span class="cms-label">Name</span>
             <input class="cms-input" type="text" name="name" value="{{ member.name }}" />
           </div>
-          <div class="cms-field">
-            <span class="cms-label">Role</span>
-            <input class="cms-input" type="text" name="role" value="{{ member.role }}" />
-          </div>
-          <div class="cms-field">
-            <span class="cms-label">Biography</span>
-            <textarea class="cms-textarea" name="bio">{{ member.bio }}</textarea>
-          </div>
-          <div class="cms-field">
-            <span class="cms-label">Languages</span>
-            <input class="cms-input" type="text" name="languages" value="{{ member.languages }}" />
-          </div>
-          <div class="cms-field">
-            <span class="cms-label">Extra languages (optional)</span>
-            <input class="cms-input" type="text" name="extra_languages" value="{{ member.extra_languages }}" />
-          </div>
+          {{ localized_field("Role", "role", member.role) }}
+          {{ localized_field("Biography", "bio", member.bio, true) }}
+          {{ localized_field("Languages", "languages", member.languages) }}
+          {{ localized_field("Extra languages (optional)", "extra_languages", member.extra_languages) }}
           <div class="cms-field">
             <span class="cms-label">Photo path (images/team/)</span>
             <input class="cms-input" type="text" name="image" value="{{ member.image }}" />
@@ -177,22 +161,10 @@
         <span class="cms-label">Name</span>
         <input class="cms-input" type="text" name="name" placeholder="Full name" />
       </div>
-      <div class="cms-field">
-        <span class="cms-label">Role</span>
-        <input class="cms-input" type="text" name="role" placeholder="e.g. Pediatrics" />
-      </div>
-      <div class="cms-field">
-        <span class="cms-label">Biography</span>
-        <textarea class="cms-textarea" name="bio" placeholder="Short biography"></textarea>
-      </div>
-      <div class="cms-field">
-        <span class="cms-label">Languages</span>
-        <input class="cms-input" type="text" name="languages" placeholder="Languages: Kyrgyz · Russian" />
-      </div>
-      <div class="cms-field">
-        <span class="cms-label">Extra languages (optional)</span>
-        <input class="cms-input" type="text" name="extra_languages" placeholder="Also speaks ..." />
-      </div>
+      {{ localized_field("Role", "role", {"EN": "", "RU": "", "KG": ""}, false, "e.g. Pediatrics / Педиатрия / Педиатрия") }}
+      {{ localized_field("Biography", "bio", {"EN": "", "RU": "", "KG": ""}, true, "Short biography") }}
+      {{ localized_field("Languages", "languages", {"EN": "", "RU": "", "KG": ""}, false, "Languages: Kyrgyz · Russian / Языки: кыргызский · русский / Тилдери: кыргызча · орусча") }}
+      {{ localized_field("Extra languages (optional)", "extra_languages", {"EN": "", "RU": "", "KG": ""}, false, "Also speaks ...") }}
       <div class="cms-field">
         <span class="cms-label">Photo path (optional)</span>
         <input class="cms-input" type="text" name="image" placeholder="images/team/name-surname.jpg" />
@@ -211,18 +183,9 @@
       {% for item in display_data.services["items"] %}
       <li class="cms-item-card">
         <form class="cms-form" method="post" action="/services/update/{{ item.id }}/preview">
-          <div class="cms-field">
-            <span class="cms-label">Service title</span>
-            <input class="cms-input" type="text" name="title" value="{{ item.title }}" />
-          </div>
-          <div class="cms-field">
-            <span class="cms-label">Description</span>
-            <textarea class="cms-textarea" name="description">{{ item.description }}</textarea>
-          </div>
-          <div class="cms-field">
-            <span class="cms-label">Routing / specialist note (optional)</span>
-            <textarea class="cms-textarea" name="routing_note">{{ item.routing_note }}</textarea>
-          </div>
+          {{ localized_field("Service title", "title", item.title) }}
+          {{ localized_field("Description", "description", item.description, true) }}
+          {{ localized_field("Routing / specialist note (optional)", "routing_note", item.routing_note, true) }}
           <button class="cms-btn" type="submit">Preview Service Update</button>
         </form>
         <form method="post" action="/services/delete/{{ item.id }}/preview">
@@ -234,31 +197,16 @@
 
     <h3 class="cms-subheading">Add Service</h3>
     <form class="cms-form" method="post" action="/services/add/preview">
-      <div class="cms-field">
-        <span class="cms-label">Service title</span>
-        <input class="cms-input" type="text" name="title" placeholder="New service name" />
-      </div>
-      <div class="cms-field">
-        <span class="cms-label">Description</span>
-        <textarea class="cms-textarea" name="description" placeholder="Describe this service"></textarea>
-      </div>
-      <div class="cms-field">
-        <span class="cms-label">Routing / specialist note (optional)</span>
-        <textarea class="cms-textarea" name="routing_note" placeholder="How patients should book"></textarea>
-      </div>
+      {{ localized_field("Service title", "title", {"EN": "", "RU": "", "KG": ""}, false, "New service name") }}
+      {{ localized_field("Description", "description", {"EN": "", "RU": "", "KG": ""}, true, "Describe this service") }}
+      {{ localized_field("Routing / specialist note (optional)", "routing_note", {"EN": "", "RU": "", "KG": ""}, true, "How patients should book") }}
       <button class="cms-btn cms-btn-accent" type="submit">Preview Add Service</button>
     </form>
 
     <h3 class="cms-subheading">Care in Your Language Note</h3>
     <form class="cms-form" method="post" action="/services/language/preview">
-      <div class="cms-field">
-        <span class="cms-label">Note title</span>
-        <input class="cms-input" type="text" name="language_note_title" value="{{ display_data.services.language_note_title }}" />
-      </div>
-      <div class="cms-field">
-        <span class="cms-label">Note text</span>
-        <textarea class="cms-textarea" name="language_note_text">{{ display_data.services.language_note_text }}</textarea>
-      </div>
+      {{ localized_field("Note title", "language_note_title", display_data.services.language_note_title) }}
+      {{ localized_field("Note text", "language_note_text", display_data.services.language_note_text, true) }}
       <button class="cms-btn" type="submit">Preview Language Note</button>
     </form>
   </div>
@@ -273,14 +221,8 @@
       {% for item in display_data.faq %}
       <li class="cms-item-card">
         <form class="cms-form" method="post" action="/faq/update/{{ item.id }}/preview">
-          <div class="cms-field">
-            <span class="cms-label">Question</span>
-            <input class="cms-input" type="text" name="question" value="{{ item.question }}" />
-          </div>
-          <div class="cms-field">
-            <span class="cms-label">Answer</span>
-            <textarea class="cms-textarea" name="answer">{{ item.answer }}</textarea>
-          </div>
+          {{ localized_field("Question", "question", item.question) }}
+          {{ localized_field("Answer", "answer", item.answer, true) }}
           <button class="cms-btn" type="submit">Preview FAQ Update</button>
         </form>
         <form method="post" action="/faq/delete/{{ item.id }}/preview">
@@ -292,14 +234,8 @@
 
     <h3 class="cms-subheading">Add FAQ Question</h3>
     <form class="cms-form" method="post" action="/faq/add/preview">
-      <div class="cms-field">
-        <span class="cms-label">Question</span>
-        <input class="cms-input" type="text" name="question" placeholder="Enter question" />
-      </div>
-      <div class="cms-field">
-        <span class="cms-label">Answer</span>
-        <textarea class="cms-textarea" name="answer" placeholder="Enter answer"></textarea>
-      </div>
+      {{ localized_field("Question", "question", {"EN": "", "RU": "", "KG": ""}, false, "Enter question") }}
+      {{ localized_field("Answer", "answer", {"EN": "", "RU": "", "KG": ""}, true, "Enter answer") }}
       <button class="cms-btn cms-btn-accent" type="submit">Preview Add FAQ</button>
     </form>
   </div>
@@ -312,14 +248,8 @@
     </div>
     <p class="cms-help-text">Updates Contact section, top info strip, and footer consistently.</p>
     <form class="cms-form" method="post" action="/contact/preview">
-      <div class="cms-field">
-        <span class="cms-label">Clinic name</span>
-        <input class="cms-input" type="text" name="clinic_name" value="{{ display_data.contact_address.clinic_name }}" />
-      </div>
-      <div class="cms-field">
-        <span class="cms-label">Address</span>
-        <input class="cms-input" type="text" name="address" value="{{ display_data.contact_address.address }}" />
-      </div>
+      {{ localized_field("Clinic name", "clinic_name", display_data.contact_address.clinic_name) }}
+      {{ localized_field("Address", "address", display_data.contact_address.address) }}
       <div class="cms-field">
         <span class="cms-label">Phone number</span>
         <input class="cms-input" type="text" name="phone" value="{{ display_data.contact_address.phone }}" />

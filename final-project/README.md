@@ -5,7 +5,7 @@ Built with **only three core application source files**:
 - `cms.html` — Right-hand Staff CMS drawer template (native `<form method="post">`, zero JavaScript).
 - `cms.css` — Scoped Flexbox and Box Model styles for the side-by-side layout and CMS drawer (no CSS Grid, `position`, `outline`, or CSS variables).
 
-Original MercyMed files (`index.html`, `styles.css`, `script.js`, `images/`) are kept **100% untouched**.
+The original site HTML and styles remain the base; `script.js` also switches localized CMS-managed content with the static site translations.
 
 ## Sections Included
 1. Opening Hours (card text, info strip note, and schedule rows)
@@ -13,6 +13,8 @@ Original MercyMed files (`index.html`, `styles.css`, `script.js`, `images/`) are
 3. Services (edit, add, remove, and Care in Your Language note)
 4. FAQ (edit, add, remove Q&A items)
 5. Contact & Address (synced across `#contact`, top info strip, and footer)
+
+Editable website text supports English, Russian, and Kyrgyz. Staff can enter and preview each language independently for opening hours, team profiles, services, FAQs, and clinic name/address; phone numbers and external links remain shared.
 
 ## 1. Create a Local `.env` File
 Copy `.env.example` to `.env`:

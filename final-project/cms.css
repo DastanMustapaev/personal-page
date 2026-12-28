@@ -331,6 +331,21 @@
   gap: 4px;
 }
 
+.cms-localized-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid #dfe4df;
+  border-radius: 8px;
+}
+
+.cms-localized-field legend {
+  padding: 0 4px;
+}
+
 .cms-label {
   font-size: 12px;
   font-weight: 700;
